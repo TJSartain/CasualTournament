@@ -1,0 +1,13 @@
+Goal: transform this project into a modern SwiftUI one according to CLAUDE.md
+
+Convert the data model to Swift Data.
+
+Convert storyboard to modern SwiftUI navigation.
+
+Update any extensions or utilities for efficiency and eliminate unnecessary ones.
+
+Create a phased plan for review.
+
+Once approved, implement each phase committing the changes after each and pushing the repo at the end.
+
+Interview me for any clarifications or direction.

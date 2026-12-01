@@ -1,0 +1,66 @@
+Goal: to have a tournament bracket drawing on a canvas of arbitrary size
+
+Create a standard bracket drawing from left to right with a power of 2 number of starting slots.
+
+The view should be a portal showing part or all of the whole canvas which is also zoomable.
+
+A slot will look like a clear rectangle with the bottom border being a colored line.
+
+Slots are to be connected by colored lines in typical tournament bracket fashion by their bottom borders.
+
+Configurable: slot width, height, vertical spacing, horizontal spacing, line color
+
+Slots will be assigned a team or individual or a "bye" and a possible seed number.
+
+Slot may display the seed number somewhere, the competitor's name, possibly a logo, possibly their score for that match.
+
+Input to the drawing
+
+If there is no input, the barcket will default to a given number of competitors and still drawn.
+
+If only the number of competitors is given, still draw the bracket.
+
+Otherwise if the number of competitors is not a power of 2, add "bye"s to make the count a power of 2.
+
+
+
+See if you can deduce the pattern of the following arrays and come up with a version for 4 and 32 elements. Better yet, come up with an alogorithm that takes a number (change it to the next power of 2 if it isn't already one) and produces an array like the following.
+
+func placeSeeds(_ n: Int) -> [Int]
+{
+	var targetSize = n // Convert to next power of 2 if needed
+	if (targetSize & (targetSize - 1)) != 0 {
+		targetSize = 1 << (targetSize.bitWidth - Int(targetSize.leadingZeroBitCount) - 1)
+		if targetSize < n { targetSize <<= 1 }
+	}
+
+	var result = [1, 2] // Always start with n = 2
+
+	while result.count < targetSize
+	{
+		let complement = 2*result.count + 1
+
+			// PASS 1: Insert blanks at the right positions
+		var insertPos = 1
+		while result.count < complement-1 {
+			result.insert(0, at: insertPos)
+			result.insert(0, at: insertPos + 1)
+			insertPos += 4
+		}
+
+			// PASS 2: Fill blanks by pairing and complementing
+		for i in stride(from: 0, to: result.count - 1, by: 2) {
+			let val1 = result[i]
+			let val2 = result[i + 1]
+			if val1 == 0 { // If first is blank, fill it
+				result[i] = complement - val2
+			}
+			if val2 == 0 { // If second is blank, fill it
+				result[i + 1] = complement - val1
+			}
+		}
+	}
+
+	return result
+}
+

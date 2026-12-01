@@ -11,6 +11,8 @@
 		0006BEC1213210F6008EE027 /* Globals.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0006BEC0213210F6008EE027 /* Globals.swift */; };
 		0006BEC321323D70008EE027 /* FinalsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0006BEC221323D70008EE027 /* FinalsViewController.swift */; };
 		0006BEC921361DB3008EE027 /* Model.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 0006BEC721361DB3008EE027 /* Model.xcdatamodeld */; };
+		00135E6130BDFC7A006AF3A3 /* Update Notes in Resources */ = {isa = PBXBuildFile; fileRef = 00135E6030BDFC7A006AF3A3 /* Update Notes */; };
+		00135E6330BE034B006AF3A3 /* Drawing Notes in Resources */ = {isa = PBXBuildFile; fileRef = 00135E6230BE034B006AF3A3 /* Drawing Notes */; };
 		00185D98213F2BEF0011359B /* ColorExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00185D97213F2BEF0011359B /* ColorExtensions.swift */; };
 		00185D9A213F2C120011359B /* StringExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00185D99213F2C120011359B /* StringExtensions.swift */; };
 		00185D9C213F2F470011359B /* Utilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00185D9B213F2F460011359B /* Utilities.swift */; };
@@ -31,6 +33,7 @@
 		009919E4213103F900D9C760 /* CreateViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 009919E3213103F900D9C760 /* CreateViewController.swift */; };
 		00999497213976FD0012AAAE /* HomeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00999496213976FD0012AAAE /* HomeViewController.swift */; };
 		009994992139B3B90012AAAE /* HistoryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 009994982139B3B90012AAAE /* HistoryViewController.swift */; };
+		00CCCDCD30BE627D009F1029 /* CLAUDE.md in Resources */ = {isa = PBXBuildFile; fileRef = 00CCCDCC30BE627D009F1029 /* CLAUDE.md */; };
 		00FAF2172136285B00B931AF /* Tournament+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00FAF20F2136285B00B931AF /* Tournament+CoreDataClass.swift */; };
 		00FAF2182136285B00B931AF /* Tournament+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00FAF2102136285B00B931AF /* Tournament+CoreDataProperties.swift */; };
 		00FAF21B2136285B00B931AF /* Team+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00FAF2132136285B00B931AF /* Team+CoreDataClass.swift */; };
@@ -45,6 +48,8 @@
 		0006BEC0213210F6008EE027 /* Globals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Globals.swift; sourceTree = "<group>"; };
 		0006BEC221323D70008EE027 /* FinalsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinalsViewController.swift; sourceTree = "<group>"; };
 		0006BEC821361DB3008EE027 /* Model.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Model.xcdatamodel; sourceTree = "<group>"; };
+		00135E6030BDFC7A006AF3A3 /* Update Notes */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Update Notes"; sourceTree = "<group>"; };
+		00135E6230BE034B006AF3A3 /* Drawing Notes */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Drawing Notes"; sourceTree = "<group>"; };
 		00185D97213F2BEF0011359B /* ColorExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorExtensions.swift; sourceTree = "<group>"; };
 		00185D99213F2C120011359B /* StringExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StringExtensions.swift; sourceTree = "<group>"; };
 		00185D9B213F2F460011359B /* Utilities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Utilities.swift; sourceTree = "<group>"; };
@@ -67,6 +72,7 @@
 		009919E3213103F900D9C760 /* CreateViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateViewController.swift; sourceTree = "<group>"; };
 		00999496213976FD0012AAAE /* HomeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewController.swift; sourceTree = "<group>"; };
 		009994982139B3B90012AAAE /* HistoryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryViewController.swift; sourceTree = "<group>"; };
+		00CCCDCC30BE627D009F1029 /* CLAUDE.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = CLAUDE.md; sourceTree = "<group>"; };
 		00FAF20F2136285B00B931AF /* Tournament+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Tournament+CoreDataClass.swift"; sourceTree = "<group>"; };
 		00FAF2102136285B00B931AF /* Tournament+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Tournament+CoreDataProperties.swift"; sourceTree = "<group>"; };
 		00FAF2132136285B00B931AF /* Team+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Team+CoreDataClass.swift"; sourceTree = "<group>"; };
@@ -175,6 +181,8 @@
 			children = (
 				00855EC020D4558F0000A130 /* Tournament */,
 				00855EBF20D4558F0000A130 /* Products */,
+				00CCCDCE30BE628C009F1029 /* Notes */,
+				00CCCDCC30BE627D009F1029 /* CLAUDE.md */,
 			);
 			sourceTree = "<group>";
 		};
@@ -204,6 +212,15 @@
 				00855ED020D455910000A130 /* Info.plist */,
 			);
 			path = Tournament;
+			sourceTree = "<group>";
+		};
+		00CCCDCE30BE628C009F1029 /* Notes */ = {
+			isa = PBXGroup;
+			children = (
+				00135E6030BDFC7A006AF3A3 /* Update Notes */,
+				00135E6230BE034B006AF3A3 /* Drawing Notes */,
+			);
+			path = Notes;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -264,9 +281,12 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				00135E6130BDFC7A006AF3A3 /* Update Notes in Resources */,
 				00855ECF20D455910000A130 /* LaunchScreen.storyboard in Resources */,
+				00CCCDCD30BE627D009F1029 /* CLAUDE.md in Resources */,
 				00855ECC20D455910000A130 /* Assets.xcassets in Resources */,
 				00855EC720D4558F0000A130 /* Main.storyboard in Resources */,
+				00135E6330BE034B006AF3A3 /* Drawing Notes in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
