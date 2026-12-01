@@ -3,10 +3,13 @@
 //  Casual Tournament
 //
 
+import SwiftData
 import SwiftUI
 
 @main
 struct CasualTournamentApp: App {
+
+    @State private var container = DependencyContainer()
 
     init() {
         configureNavigationBarAppearance()
@@ -14,11 +17,8 @@ struct CasualTournamentApp: App {
 
     var body: some Scene {
         WindowGroup {
-            // Placeholder root view — replaced by AppCoordinatorView in Phase 4.
-            Text(AppVersion.full)
-                .foregroundStyle(.white)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(AppColors.background)
+            AppCoordinatorView(container: container)
+                .modelContainer(container.modelContainer)
                 .preferredColorScheme(.dark)
         }
     }

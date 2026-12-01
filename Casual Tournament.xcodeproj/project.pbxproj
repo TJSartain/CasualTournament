@@ -22,6 +22,15 @@
 		00CCCDFA30BE6C3D009F1029 /* BracketConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCDF930BE6C3D009F1029 /* BracketConfiguration.swift */; };
 		00CCCDFC30BE6C52009F1029 /* TournamentService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCDFB30BE6C52009F1029 /* TournamentService.swift */; };
 		00CCCDFE30BE6C57009F1029 /* PersistenceService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCDFD30BE6C57009F1029 /* PersistenceService.swift */; };
+		00CCCE1130BE6FE0009F1029 /* AppRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE1030BE6FE0009F1029 /* AppRoute.swift */; };
+		00CCCE1330BE6FE3009F1029 /* AppCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE1230BE6FE3009F1029 /* AppCoordinator.swift */; };
+		00CCCE1530BE6FE7009F1029 /* DependencyContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE1430BE6FE7009F1029 /* DependencyContainer.swift */; };
+		00CCCE1730BE6FEA009F1029 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE1630BE6FEA009F1029 /* HomeViewModel.swift */; };
+		00CCCE1930BE6FEE009F1029 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE1830BE6FEE009F1029 /* HomeView.swift */; };
+		00CCCE1B30BE6FF4009F1029 /* TournamentRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE1A30BE6FF4009F1029 /* TournamentRow.swift */; };
+		00CCCE1D30BE6FF8009F1029 /* HistoryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE1C30BE6FF8009F1029 /* HistoryViewModel.swift */; };
+		00CCCE1F30BE6FFB009F1029 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE1E30BE6FFB009F1029 /* HistoryView.swift */; };
+		00CCCE2130BE7001009F1029 /* AppCoordinatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE2030BE7001009F1029 /* AppCoordinatorView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -52,6 +61,15 @@
 		00CCCDF930BE6C3D009F1029 /* BracketConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BracketConfiguration.swift; sourceTree = "<group>"; };
 		00CCCDFB30BE6C52009F1029 /* TournamentService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TournamentService.swift; sourceTree = "<group>"; };
 		00CCCDFD30BE6C57009F1029 /* PersistenceService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceService.swift; sourceTree = "<group>"; };
+		00CCCE1030BE6FE0009F1029 /* AppRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRoute.swift; sourceTree = "<group>"; };
+		00CCCE1230BE6FE3009F1029 /* AppCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCoordinator.swift; sourceTree = "<group>"; };
+		00CCCE1430BE6FE7009F1029 /* DependencyContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DependencyContainer.swift; sourceTree = "<group>"; };
+		00CCCE1630BE6FEA009F1029 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
+		00CCCE1830BE6FEE009F1029 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		00CCCE1A30BE6FF4009F1029 /* TournamentRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TournamentRow.swift; sourceTree = "<group>"; };
+		00CCCE1C30BE6FF8009F1029 /* HistoryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryViewModel.swift; sourceTree = "<group>"; };
+		00CCCE1E30BE6FFB009F1029 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		00CCCE2030BE7001009F1029 /* AppCoordinatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCoordinatorView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -104,6 +122,8 @@
 				00CCCDE230BE68EB009F1029 /* Common */,
 				00CCCDE330BE68EB009F1029 /* Models */,
 				00CCCDF030BE6C26009F1029 /* Services */,
+				00CCCE0730BE6FD8009F1029 /* Navigation */,
+				00CCCE0830BE6FD9009F1029 /* Features */,
 			);
 			path = Tournament;
 			sourceTree = "<group>";
@@ -122,6 +142,7 @@
 			children = (
 				00CCCDD130BE6804009F1029 /* AppVersion.swift */,
 				00CCCDD330BE6809009F1029 /* CasualTournamentApp.swift */,
+				00CCCE1430BE6FE7009F1029 /* DependencyContainer.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -131,6 +152,7 @@
 			children = (
 				00CCCDE430BE68ED009F1029 /* Extensions */,
 				00CCCDE530BE68EE009F1029 /* Theme */,
+				00CCCE0930BE6FDA009F1029 /* Components */,
 			);
 			path = Common;
 			sourceTree = "<group>";
@@ -186,6 +208,51 @@
 				00CCCDF930BE6C3D009F1029 /* BracketConfiguration.swift */,
 			);
 			path = Bracket;
+			sourceTree = "<group>";
+		};
+		00CCCE0730BE6FD8009F1029 /* Navigation */ = {
+			isa = PBXGroup;
+			children = (
+				00CCCE1030BE6FE0009F1029 /* AppRoute.swift */,
+				00CCCE1230BE6FE3009F1029 /* AppCoordinator.swift */,
+				00CCCE2030BE7001009F1029 /* AppCoordinatorView.swift */,
+			);
+			path = Navigation;
+			sourceTree = "<group>";
+		};
+		00CCCE0830BE6FD9009F1029 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				00CCCE0C30BE6FDD009F1029 /* Home */,
+				00CCCE0D30BE6FDD009F1029 /* History */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		00CCCE0930BE6FDA009F1029 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				00CCCE1A30BE6FF4009F1029 /* TournamentRow.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		00CCCE0C30BE6FDD009F1029 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				00CCCE1630BE6FEA009F1029 /* HomeViewModel.swift */,
+				00CCCE1830BE6FEE009F1029 /* HomeView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		00CCCE0D30BE6FDD009F1029 /* History */ = {
+			isa = PBXGroup;
+			children = (
+				00CCCE1C30BE6FF8009F1029 /* HistoryViewModel.swift */,
+				00CCCE1E30BE6FFB009F1029 /* HistoryView.swift */,
+			);
+			path = History;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -295,17 +362,26 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				00CCCE1530BE6FE7009F1029 /* DependencyContainer.swift in Sources */,
+				00CCCE1D30BE6FF8009F1029 /* HistoryViewModel.swift in Sources */,
 				00CCCDFA30BE6C3D009F1029 /* BracketConfiguration.swift in Sources */,
 				00CCCDF830BE6C33009F1029 /* Tournament.swift in Sources */,
+				00CCCE1B30BE6FF4009F1029 /* TournamentRow.swift in Sources */,
+				00CCCE1330BE6FE3009F1029 /* AppCoordinator.swift in Sources */,
 				00CCCDF430BE6C2D009F1029 /* Team.swift in Sources */,
 				00CCCDFE30BE6C57009F1029 /* PersistenceService.swift in Sources */,
 				00CCCDD230BE6804009F1029 /* AppVersion.swift in Sources */,
+				00CCCE1130BE6FE0009F1029 /* AppRoute.swift in Sources */,
 				00CCCDF630BE6C30009F1029 /* Game.swift in Sources */,
 				00CCCDEA30BE68F4009F1029 /* AppColors.swift in Sources */,
+				00CCCE1F30BE6FFB009F1029 /* HistoryView.swift in Sources */,
 				00CCCDD430BE6809009F1029 /* CasualTournamentApp.swift in Sources */,
 				00CCCDEC30BE68F9009F1029 /* TeamColorPalette.swift in Sources */,
 				00CCCDFC30BE6C52009F1029 /* TournamentService.swift in Sources */,
+				00CCCE1930BE6FEE009F1029 /* HomeView.swift in Sources */,
+				00CCCE1730BE6FEA009F1029 /* HomeViewModel.swift in Sources */,
 				00CCCDE830BE68F2009F1029 /* Color+Hex.swift in Sources */,
+				00CCCE2130BE7001009F1029 /* AppCoordinatorView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
