@@ -85,11 +85,16 @@ struct ZoomableScrollView<Content: View>: View {
 
     /// Clamps so the content's farthest edge can reach the viewport's edge and stop
     /// there — never further, but never short of it either — using the content's actual
-    /// scaled size rather than a fixed guess.
+    /// scaled size rather than a fixed guess. The same formula works whether the content
+    /// is bigger or smaller than the viewport on that axis: when it's bigger, the bound is
+    /// how far the near edge can travel before it reaches the viewport edge; when it's
+    /// smaller, the bound is how far the content can still slide while keeping an edge
+    /// flush with the viewport. Forcing the offset to 0 whenever content fits (an earlier
+    /// version of this method did that) is wrong — it snaps a dragged-to-the-edge small
+    /// canvas back to dead-center on release, which is the "scrolls back up" bug.
     private func clamped(_ offset: CGSize, containerSize: CGSize) -> CGSize {
         func clampAxis(_ value: CGFloat, scaledExtent: CGFloat, containerExtent: CGFloat) -> CGFloat {
-            guard scaledExtent > containerExtent else { return 0 }
-            let bound = (scaledExtent - containerExtent) / 2
+            let bound = abs(scaledExtent - containerExtent) / 2
             return min(max(value, -bound), bound)
         }
         return CGSize(
