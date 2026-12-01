@@ -16,6 +16,12 @@
 		00CCCDE830BE68F2009F1029 /* Color+Hex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCDE730BE68F2009F1029 /* Color+Hex.swift */; };
 		00CCCDEA30BE68F4009F1029 /* AppColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCDE930BE68F4009F1029 /* AppColors.swift */; };
 		00CCCDEC30BE68F9009F1029 /* TeamColorPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCDEB30BE68F9009F1029 /* TeamColorPalette.swift */; };
+		00CCCDF430BE6C2D009F1029 /* Team.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCDF330BE6C2D009F1029 /* Team.swift */; };
+		00CCCDF630BE6C30009F1029 /* Game.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCDF530BE6C30009F1029 /* Game.swift */; };
+		00CCCDF830BE6C33009F1029 /* Tournament.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCDF730BE6C33009F1029 /* Tournament.swift */; };
+		00CCCDFA30BE6C3D009F1029 /* BracketConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCDF930BE6C3D009F1029 /* BracketConfiguration.swift */; };
+		00CCCDFC30BE6C52009F1029 /* TournamentService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCDFB30BE6C52009F1029 /* TournamentService.swift */; };
+		00CCCDFE30BE6C57009F1029 /* PersistenceService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCDFD30BE6C57009F1029 /* PersistenceService.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -40,6 +46,12 @@
 		00CCCDE730BE68F2009F1029 /* Color+Hex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Hex.swift"; sourceTree = "<group>"; };
 		00CCCDE930BE68F4009F1029 /* AppColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppColors.swift; sourceTree = "<group>"; };
 		00CCCDEB30BE68F9009F1029 /* TeamColorPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamColorPalette.swift; sourceTree = "<group>"; };
+		00CCCDF330BE6C2D009F1029 /* Team.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Team.swift; sourceTree = "<group>"; };
+		00CCCDF530BE6C30009F1029 /* Game.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Game.swift; sourceTree = "<group>"; };
+		00CCCDF730BE6C33009F1029 /* Tournament.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tournament.swift; sourceTree = "<group>"; };
+		00CCCDF930BE6C3D009F1029 /* BracketConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BracketConfiguration.swift; sourceTree = "<group>"; };
+		00CCCDFB30BE6C52009F1029 /* TournamentService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TournamentService.swift; sourceTree = "<group>"; };
+		00CCCDFD30BE6C57009F1029 /* PersistenceService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceService.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -91,6 +103,7 @@
 				00CCCDD030BE6802009F1029 /* App */,
 				00CCCDE230BE68EB009F1029 /* Common */,
 				00CCCDE330BE68EB009F1029 /* Models */,
+				00CCCDF030BE6C26009F1029 /* Services */,
 			);
 			path = Tournament;
 			sourceTree = "<group>";
@@ -150,8 +163,29 @@
 			isa = PBXGroup;
 			children = (
 				00CCCDEB30BE68F9009F1029 /* TeamColorPalette.swift */,
+				00CCCDF330BE6C2D009F1029 /* Team.swift */,
+				00CCCDF530BE6C30009F1029 /* Game.swift */,
+				00CCCDF730BE6C33009F1029 /* Tournament.swift */,
 			);
 			path = Domain;
+			sourceTree = "<group>";
+		};
+		00CCCDF030BE6C26009F1029 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				00CCCDF230BE6C28009F1029 /* Bracket */,
+				00CCCDFB30BE6C52009F1029 /* TournamentService.swift */,
+				00CCCDFD30BE6C57009F1029 /* PersistenceService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		00CCCDF230BE6C28009F1029 /* Bracket */ = {
+			isa = PBXGroup;
+			children = (
+				00CCCDF930BE6C3D009F1029 /* BracketConfiguration.swift */,
+			);
+			path = Bracket;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -261,10 +295,16 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				00CCCDFA30BE6C3D009F1029 /* BracketConfiguration.swift in Sources */,
+				00CCCDF830BE6C33009F1029 /* Tournament.swift in Sources */,
+				00CCCDF430BE6C2D009F1029 /* Team.swift in Sources */,
+				00CCCDFE30BE6C57009F1029 /* PersistenceService.swift in Sources */,
 				00CCCDD230BE6804009F1029 /* AppVersion.swift in Sources */,
+				00CCCDF630BE6C30009F1029 /* Game.swift in Sources */,
 				00CCCDEA30BE68F4009F1029 /* AppColors.swift in Sources */,
 				00CCCDD430BE6809009F1029 /* CasualTournamentApp.swift in Sources */,
 				00CCCDEC30BE68F9009F1029 /* TeamColorPalette.swift in Sources */,
+				00CCCDFC30BE6C52009F1029 /* TournamentService.swift in Sources */,
 				00CCCDE830BE68F2009F1029 /* Color+Hex.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
