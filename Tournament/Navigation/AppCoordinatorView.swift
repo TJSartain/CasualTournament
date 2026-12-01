@@ -35,9 +35,13 @@ struct AppCoordinatorView: View {
                 }
             }
             .navigationDestination(for: Tournament.self) { tournament in
-                // Replaced by the real bracket viewer in Phase 6.
-                Text(tournament.name)
-                    .navigationTitle(tournament.name)
+                TournamentView(
+                    viewModel: TournamentViewModel(
+                        tournament: tournament,
+                        tournamentService: container.tournamentService,
+                        persistenceService: container.persistenceService
+                    )
+                )
             }
         }
     }
