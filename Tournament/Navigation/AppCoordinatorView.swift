@@ -20,8 +20,13 @@ struct AppCoordinatorView: View {
             .navigationDestination(for: AppRoute.self) { route in
                 switch route {
                 case .create:
-                    // Replaced by the real Create Tournament screen in Phase 5.
-                    Text("Create Tournament — coming in Phase 5")
+                    CreateTournamentView(
+                        viewModel: CreateTournamentViewModel(
+                            tournamentService: container.tournamentService,
+                            persistenceService: container.persistenceService,
+                            onTournamentCreated: { coordinator.beginTournament($0) }
+                        )
+                    )
                 case .history:
                     HistoryView(
                         viewModel: HistoryViewModel(persistenceService: container.persistenceService),
