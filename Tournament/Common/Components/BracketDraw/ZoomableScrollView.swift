@@ -7,11 +7,19 @@ import SwiftUI
 
 /// A gesture-driven zoom/pan portal onto an arbitrarily large piece of content — used in
 /// place of `ScrollView`, which doesn't support free scaling of its content's own size.
+///
+/// Content is explicitly anchored top-leading via `ZStack(alignment: .topLeading)` and
+/// `scaleEffect(_:anchor: .topLeading)`, with `steadyStateOffset` always meaning "how far
+/// the content's own top-left corner has moved from the container's top-left corner." Do
+/// not go back to `.frame(maxWidth: .infinity, maxHeight: .infinity)` to center content —
+/// that modifier only centers a child *smaller* than the available space; for a child
+/// bigger than the container on an axis (the normal case here, since the canvas is nearly
+/// always wider than the screen, and taller than it too once the competitor count grows),
+/// it has no effect and the child silently falls back to top-leading placement instead.
+/// That mismatch — clamp math assuming centering, rendering using top-leading — is what
+/// caused scrolled-to-the-edge content to stop short of the true edge in the past.
 struct ZoomableScrollView<Content: View>: View {
     /// The content's natural (unscaled) size — required to clamp panning correctly.
-    /// Without this, any content taller/wider than roughly 2x the viewport could be
-    /// dragged to its edge mid-gesture but would snap back once released, because the
-    /// clamp bound had no relation to how big the content actually was.
     let contentSize: CGSize
     let minScale: CGFloat
     let maxScale: CGFloat
@@ -21,6 +29,7 @@ struct ZoomableScrollView<Content: View>: View {
     @State private var previousMagnification: CGFloat = 1
     @State private var steadyStateOffset: CGSize = .zero
     @State private var gestureOffset: CGSize = .zero
+    @State private var hasCentered = false
 
     init(
         contentSize: CGSize,
@@ -36,23 +45,29 @@ struct ZoomableScrollView<Content: View>: View {
 
     var body: some View {
         GeometryReader { proxy in
-            // Measurement only, to keep panning within reach of the viewport — not used for layout.
             let containerSize = proxy.size
             let combinedOffset = CGSize(
                 width: steadyStateOffset.width + gestureOffset.width,
                 height: steadyStateOffset.height + gestureOffset.height
             )
 
-            content()
-                .scaleEffect(scale)
-                .offset(combinedOffset)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .contentShape(Rectangle())
-                .gesture(dragGesture(containerSize: containerSize))
-                .gesture(magnifyGesture(containerSize: containerSize))
-                .onChange(of: contentSize) {
-                    steadyStateOffset = clamped(steadyStateOffset, containerSize: containerSize)
-                }
+            ZStack(alignment: .topLeading) {
+                content()
+                    .scaleEffect(scale, anchor: .topLeading)
+                    .offset(combinedOffset)
+            }
+            .frame(width: containerSize.width, height: containerSize.height, alignment: .topLeading)
+            .contentShape(Rectangle())
+            .gesture(dragGesture(containerSize: containerSize))
+            .gesture(magnifyGesture(containerSize: containerSize))
+            .onAppear {
+                guard hasCentered == false else { return }
+                hasCentered = true
+                steadyStateOffset = centeredOffset(containerSize: containerSize)
+            }
+            .onChange(of: contentSize) {
+                steadyStateOffset = clamped(steadyStateOffset, containerSize: containerSize)
+            }
         }
         .clipped()
     }
@@ -60,13 +75,23 @@ struct ZoomableScrollView<Content: View>: View {
     private func dragGesture(containerSize: CGSize) -> some Gesture {
         DragGesture()
             .onChanged { value in
-                gestureOffset = value.translation
+                let candidate = CGSize(
+                    width: steadyStateOffset.width + value.translation.width,
+                    height: steadyStateOffset.height + value.translation.height
+                )
+                let clampedCandidate = clamped(candidate, containerSize: containerSize)
+                gestureOffset = CGSize(
+                    width: clampedCandidate.width - steadyStateOffset.width,
+                    height: clampedCandidate.height - steadyStateOffset.height
+                )
             }
             .onEnded { value in
-                steadyStateOffset.width += value.translation.width
-                steadyStateOffset.height += value.translation.height
+                let candidate = CGSize(
+                    width: steadyStateOffset.width + value.translation.width,
+                    height: steadyStateOffset.height + value.translation.height
+                )
+                steadyStateOffset = clamped(candidate, containerSize: containerSize)
                 gestureOffset = .zero
-                steadyStateOffset = clamped(steadyStateOffset, containerSize: containerSize)
             }
     }
 
@@ -83,19 +108,22 @@ struct ZoomableScrollView<Content: View>: View {
             }
     }
 
-    /// Clamps so the content's farthest edge can reach the viewport's edge and stop
-    /// there — never further, but never short of it either — using the content's actual
-    /// scaled size rather than a fixed guess. The same formula works whether the content
-    /// is bigger or smaller than the viewport on that axis: when it's bigger, the bound is
-    /// how far the near edge can travel before it reaches the viewport edge; when it's
-    /// smaller, the bound is how far the content can still slide while keeping an edge
-    /// flush with the viewport. Forcing the offset to 0 whenever content fits (an earlier
-    /// version of this method did that) is wrong — it snaps a dragged-to-the-edge small
-    /// canvas back to dead-center on release, which is the "scrolls back up" bug.
+    /// Centers content in the viewport on first appearance — purely cosmetic, not used
+    /// for clamping (which always reasons from the top-leading anchor).
+    private func centeredOffset(containerSize: CGSize) -> CGSize {
+        CGSize(
+            width: (containerSize.width - contentSize.width * scale) / 2,
+            height: (containerSize.height - contentSize.height * scale) / 2
+        )
+    }
+
+    /// Clamps the content's top-leading offset so it can slide until either edge is flush
+    /// with the viewport, and no further — whether the content is bigger or smaller than
+    /// the viewport on that axis.
     private func clamped(_ offset: CGSize, containerSize: CGSize) -> CGSize {
         func clampAxis(_ value: CGFloat, scaledExtent: CGFloat, containerExtent: CGFloat) -> CGFloat {
-            let bound = abs(scaledExtent - containerExtent) / 2
-            return min(max(value, -bound), bound)
+            let extra = containerExtent - scaledExtent
+            return min(max(value, min(0, extra)), max(0, extra))
         }
         return CGSize(
             width: clampAxis(offset.width, scaledExtent: contentSize.width * scale, containerExtent: containerSize.width),
