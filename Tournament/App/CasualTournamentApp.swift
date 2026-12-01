@@ -18,7 +18,7 @@ struct CasualTournamentApp: App {
             Text(AppVersion.full)
                 .foregroundStyle(.white)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(Color.black)
+                .background(AppColors.background)
                 .preferredColorScheme(.dark)
         }
     }
@@ -26,15 +26,16 @@ struct CasualTournamentApp: App {
     // Matches the legacy app's black bar / teal title look; no SwiftUI API covers
     // per-title-font navigation bar styling, so this stays UIKit-appearance-based.
     private func configureNavigationBarAppearance() {
+        let accent = UIColor(AppColors.accent)
         let appearance = UINavigationBarAppearance()
         appearance.configureWithOpaqueBackground()
-        appearance.backgroundColor = .black
+        appearance.backgroundColor = UIColor(AppColors.background)
         appearance.titleTextAttributes = [
-            .foregroundColor: UIColor(red: 0, green: 249 / 255, blue: 201 / 255, alpha: 1),
+            .foregroundColor: accent,
             .font: UIFont.systemFont(ofSize: 27),
         ]
         UINavigationBar.appearance().standardAppearance = appearance
         UINavigationBar.appearance().scrollEdgeAppearance = appearance
-        UINavigationBar.appearance().tintColor = UIColor(red: 0, green: 249 / 255, blue: 201 / 255, alpha: 1)
+        UINavigationBar.appearance().tintColor = accent
     }
 }
