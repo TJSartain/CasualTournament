@@ -10,12 +10,12 @@ struct BracketConfigurationTests {
 
     @Test func eightTeamBracketHasFifteenGames() {
         #expect(BracketConfiguration.advancements[8]?.count == 15)
-        #expect(BracketConfiguration.seeds[8]?.count == 8)
+        #expect(BracketConfiguration.seeds(forBracketSize: 8).count == 8)
     }
 
     @Test func sixteenTeamBracketHasThirtyOneGames() {
         #expect(BracketConfiguration.advancements[16]?.count == 31)
-        #expect(BracketConfiguration.seeds[16]?.count == 16)
+        #expect(BracketConfiguration.seeds(forBracketSize: 16).count == 16)
     }
 
     @Test func grandFinalAndResetSlotsAreTerminal() {
@@ -30,5 +30,17 @@ struct BracketConfigurationTests {
         #expect(BracketConfiguration.bracketSize(forTeamCount: 8) == 8)
         #expect(BracketConfiguration.bracketSize(forTeamCount: 9) == 16)
         #expect(BracketConfiguration.bracketSize(forTeamCount: 16) == 16)
+    }
+
+    @Test func seedsMatchStandardSeedingOrder() {
+        #expect(BracketConfiguration.seeds(forBracketSize: 8) == [1, 8, 5, 4, 3, 6, 7, 2])
+        #expect(BracketConfiguration.seeds(forBracketSize: 16) == [
+            1, 16, 9, 8, 5, 12, 13, 4, 3, 14, 11, 6, 7, 10, 15, 2,
+        ])
+    }
+
+    @Test func seedsAreComputedForLargerUnsupportedBracketSizes() {
+        #expect(BracketConfiguration.seeds(forBracketSize: 32).count == 32)
+        #expect(BracketConfiguration.seeds(forBracketSize: 64).count == 64)
     }
 }

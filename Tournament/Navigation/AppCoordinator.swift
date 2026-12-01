@@ -18,6 +18,10 @@ final class AppCoordinator {
         path.append(AppRoute.history)
     }
 
+    func showBracketDraw() {
+        path.append(AppRoute.bracketDraw)
+    }
+
     /// Opens a tournament from History — pushed normally, so back returns to History.
     func openTournament(_ tournament: Tournament) {
         path.append(tournament)

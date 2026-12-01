@@ -6,4 +6,5 @@
 enum AppRoute: Hashable {
     case create
     case history
+    case bracketDraw
 }

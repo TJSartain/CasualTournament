@@ -151,7 +151,7 @@ struct CreateTournamentViewModelTests {
         var created: Tournament?
         let sut = makeViewModel(onTournamentCreated: { created = $0 })
         sut.tournamentName = "Cup"
-        while sut.teams.count > 4 {
+        while sut.teams.count > 3 {
             sut.deleteTeam(sut.teams[0])
         }
 
@@ -168,10 +168,10 @@ struct CreateTournamentViewModelTests {
         var created: Tournament?
         let sut = makeViewModel(onTournamentCreated: { created = $0 })
         sut.tournamentName = "Cup"
-        for n in 1...10 {
+        for n in 1...58 {
             sut.addTeamTapped(named: "Extra \(n)")
         }
-        #expect(sut.teams.count == 17)
+        #expect(sut.teams.count == 65)
 
         // When
         sut.beginTournamentTapped()

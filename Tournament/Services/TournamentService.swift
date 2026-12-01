@@ -29,7 +29,7 @@ final class LiveTournamentService: TournamentServiceProtocol {
         let tournament = Tournament(name: name, location: location, date: date)
 
         let bracketSize = BracketConfiguration.bracketSize(forTeamCount: teams.count)
-        let seeds = BracketConfiguration.seeds[bracketSize]!
+        let seeds = BracketConfiguration.seeds(forBracketSize: bracketSize)
         let advancements = BracketConfiguration.advancements[bracketSize]!
 
         var paddedTeams = teams.enumerated().map { index, input in

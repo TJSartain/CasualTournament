@@ -20,12 +20,6 @@ struct GameAdvancement: Sendable, Equatable {
 /// original hand-built `seeds`/`configs` tables. Game N's wiring is `advancements[size]![N-1]`.
 enum BracketConfiguration {
 
-    /// Standard tournament seeding order (1 vs 8, 4 vs 5, ...), indexed by bracket size.
-    static let seeds: [Int: [Int]] = [
-        8: [1, 8, 5, 4, 3, 6, 7, 2],
-        16: [1, 16, 9, 8, 5, 12, 13, 4, 3, 14, 11, 6, 7, 10, 15, 2],
-    ]
-
     static let advancements: [Int: [GameAdvancement]] = [
         8: makeAdvancements([
             (5, 9), (-5, -9), (6, 10), (-6, -10), (7, 12), (-7, 11), (8, 14),
@@ -40,13 +34,45 @@ enum BracketConfiguration {
     ]
 
     /// Smallest supported bracket size that fits `count` teams.
-    /// Precondition: `count` is between 5 and 16 — enforced by the Create Tournament screen.
+    /// Precondition: `count` is between 4 and 64 — enforced by the Create Tournament screen.
     static func bracketSize(forTeamCount count: Int) -> Int {
         var size = 8
         while size < count {
             size *= 2
         }
         return size
+    }
+
+    /// Standard tournament seeding order (1 vs 8, 4 vs 5, ...) for a bracket of the given size,
+    /// computed via the standard seed-complement algorithm rather than a hand-built table.
+    static func seeds(forBracketSize size: Int) -> [Int] {
+        var targetSize = size
+        if (targetSize & (targetSize - 1)) != 0 {
+            targetSize = 1 << (targetSize.bitWidth - targetSize.leadingZeroBitCount - 1)
+            if targetSize < size { targetSize <<= 1 }
+        }
+
+        var result = [1, 2]
+        while result.count < targetSize {
+            let complement = 2 * result.count + 1
+
+            // Insert blanks at the positions that will hold each existing seed's complement.
+            var insertPos = 1
+            while result.count < complement - 1 {
+                result.insert(0, at: insertPos)
+                result.insert(0, at: insertPos + 1)
+                insertPos += 4
+            }
+
+            // Fill blanks by pairing and complementing.
+            for i in stride(from: 0, to: result.count - 1, by: 2) {
+                let val1 = result[i]
+                let val2 = result[i + 1]
+                if val1 == 0 { result[i] = complement - val2 }
+                if val2 == 0 { result[i + 1] = complement - val1 }
+            }
+        }
+        return result
     }
 
     private static func makeAdvancements(_ pairs: [(Int, Int)]) -> [GameAdvancement] {

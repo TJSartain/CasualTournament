@@ -10,7 +10,7 @@ import Observation
 @MainActor
 final class CreateTournamentViewModel {
 
-    static let teamCountRange = 5...16
+    static let teamCountRange = 4...64
 
     var tournamentName = ""
     var location = ""

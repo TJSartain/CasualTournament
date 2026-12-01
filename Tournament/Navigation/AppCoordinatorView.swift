@@ -15,7 +15,8 @@ struct AppCoordinatorView: View {
             HomeView(
                 viewModel: HomeViewModel(),
                 onCreateTapped: { coordinator.showCreate() },
-                onHistoryTapped: { coordinator.showHistory() }
+                onHistoryTapped: { coordinator.showHistory() },
+                onBracketDrawTapped: { coordinator.showBracketDraw() }
             )
             .navigationDestination(for: AppRoute.self) { route in
                 switch route {
@@ -32,6 +33,8 @@ struct AppCoordinatorView: View {
                         viewModel: HistoryViewModel(persistenceService: container.persistenceService),
                         onSelect: { coordinator.openTournament($0) }
                     )
+                case .bracketDraw:
+                    BracketDrawView(viewModel: BracketDrawViewModel())
                 }
             }
             .navigationDestination(for: Tournament.self) { tournament in
