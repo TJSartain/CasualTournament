@@ -49,7 +49,7 @@ extension String
         }
 
         let rect = CGRect(x: x, y: y, width: size.width, height: size.height)
-        var attribs: [NSAttributedStringKey : Any] = [
+        var attribs: [NSAttributedString.Key : Any] = [
             .font: font,
             .foregroundColor: color
         ]
@@ -80,7 +80,7 @@ extension String
                        "M/d/yyyy hh:mm",
                        "M/d/yyyy",
                        "yyyy-MM-dd"]
-        if stringNotEmpty(fmt) {
+        if fmt?.isNotEmpty() ?? false {
             formats.insert(fmt!, at: 0)
         }
 
@@ -104,7 +104,7 @@ extension String
         return self.boundingRect(with: CGSize(width: Double.greatestFiniteMagnitude,
                                               height: Double.greatestFiniteMagnitude),
                                  options: NSStringDrawingOptions.usesLineFragmentOrigin,
-                                 attributes: [NSAttributedStringKey.font: font],
+                                 attributes: [NSAttributedString.Key.font: font],
                                  context: nil).size
     }
 

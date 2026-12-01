@@ -3,84 +3,48 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 50;
+	objectVersion = 70;
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0006BEBD212FA623008EE027 /* TournamentPageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0006BEBC212FA623008EE027 /* TournamentPageViewController.swift */; };
-		0006BEC1213210F6008EE027 /* Globals.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0006BEC0213210F6008EE027 /* Globals.swift */; };
-		0006BEC321323D70008EE027 /* FinalsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0006BEC221323D70008EE027 /* FinalsViewController.swift */; };
-		0006BEC921361DB3008EE027 /* Model.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 0006BEC721361DB3008EE027 /* Model.xcdatamodeld */; };
 		00135E6130BDFC7A006AF3A3 /* Update Notes in Resources */ = {isa = PBXBuildFile; fileRef = 00135E6030BDFC7A006AF3A3 /* Update Notes */; };
 		00135E6330BE034B006AF3A3 /* Drawing Notes in Resources */ = {isa = PBXBuildFile; fileRef = 00135E6230BE034B006AF3A3 /* Drawing Notes */; };
 		00185D98213F2BEF0011359B /* ColorExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00185D97213F2BEF0011359B /* ColorExtensions.swift */; };
 		00185D9A213F2C120011359B /* StringExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00185D99213F2C120011359B /* StringExtensions.swift */; };
-		00185D9C213F2F470011359B /* Utilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00185D9B213F2F460011359B /* Utilities.swift */; };
 		00185D9E213F2F9C0011359B /* DoubleExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00185D9D213F2F9C0011359B /* DoubleExtensions.swift */; };
-		00185DA82140CF970011359B /* GameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00185DA72140CF970011359B /* GameView.swift */; };
-		00185DAA2140CFAC0011359B /* TeamButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00185DA92140CFAB0011359B /* TeamButton.swift */; };
-		00185DAF214702200011359B /* FinalsBracketView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00185DAE214702200011359B /* FinalsBracketView.swift */; };
-		002F5C232129C8D200B63F2C /* UpperBracketVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 002F5C222129C8D200B63F2C /* UpperBracketVC.swift */; };
-		002F5C252129C90B00B63F2C /* MainBracketView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 002F5C242129C90B00B63F2C /* MainBracketView.swift */; };
-		007FF56A214AAFFE00A45016 /* TournamentViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 007FF569214AAFFD00A45016 /* TournamentViewController.swift */; };
-		007FF56C214C398C00A45016 /* ReplaceSegue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 007FF56B214C398B00A45016 /* ReplaceSegue.swift */; };
-		00855EC220D4558F0000A130 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00855EC120D4558F0000A130 /* AppDelegate.swift */; };
-		00855EC720D4558F0000A130 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 00855EC520D4558F0000A130 /* Main.storyboard */; };
 		00855ECC20D455910000A130 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 00855ECB20D455910000A130 /* Assets.xcassets */; };
-		00855ECF20D455910000A130 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 00855ECD20D455910000A130 /* LaunchScreen.storyboard */; };
-		009919DE212DBBF400D9C760 /* ConsolationBracketView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 009919DD212DBBF400D9C760 /* ConsolationBracketView.swift */; };
-		009919E0212DE39200D9C760 /* LowerBracketVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 009919DF212DE39200D9C760 /* LowerBracketVC.swift */; };
-		009919E4213103F900D9C760 /* CreateViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 009919E3213103F900D9C760 /* CreateViewController.swift */; };
-		00999497213976FD0012AAAE /* HomeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00999496213976FD0012AAAE /* HomeViewController.swift */; };
-		009994992139B3B90012AAAE /* HistoryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 009994982139B3B90012AAAE /* HistoryViewController.swift */; };
 		00CCCDCD30BE627D009F1029 /* CLAUDE.md in Resources */ = {isa = PBXBuildFile; fileRef = 00CCCDCC30BE627D009F1029 /* CLAUDE.md */; };
-		00FAF2172136285B00B931AF /* Tournament+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00FAF20F2136285B00B931AF /* Tournament+CoreDataClass.swift */; };
-		00FAF2182136285B00B931AF /* Tournament+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00FAF2102136285B00B931AF /* Tournament+CoreDataProperties.swift */; };
-		00FAF21B2136285B00B931AF /* Team+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00FAF2132136285B00B931AF /* Team+CoreDataClass.swift */; };
-		00FAF21C2136285B00B931AF /* Team+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00FAF2142136285B00B931AF /* Team+CoreDataProperties.swift */; };
-		00FAF21D2136285B00B931AF /* Game+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00FAF2152136285B00B931AF /* Game+CoreDataClass.swift */; };
-		00FAF21E2136285B00B931AF /* Game+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00FAF2162136285B00B931AF /* Game+CoreDataProperties.swift */; };
-		00FAF241213A304100B931AF /* TourneyTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00FAF240213A304100B931AF /* TourneyTableViewCell.swift */; };
+		00CCCDD230BE6804009F1029 /* AppVersion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCDD130BE6804009F1029 /* AppVersion.swift */; };
+		00CCCDD430BE6809009F1029 /* CasualTournamentApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCDD330BE6809009F1029 /* CasualTournamentApp.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		00CCCDDD30BE680B009F1029 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 00855EB620D4558F0000A130 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 00855EBD20D4558F0000A130;
+			remoteInfo = "Casual Tournament";
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
-		0006BEBC212FA623008EE027 /* TournamentPageViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TournamentPageViewController.swift; sourceTree = "<group>"; };
-		0006BEC0213210F6008EE027 /* Globals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Globals.swift; sourceTree = "<group>"; };
-		0006BEC221323D70008EE027 /* FinalsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinalsViewController.swift; sourceTree = "<group>"; };
-		0006BEC821361DB3008EE027 /* Model.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Model.xcdatamodel; sourceTree = "<group>"; };
 		00135E6030BDFC7A006AF3A3 /* Update Notes */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Update Notes"; sourceTree = "<group>"; };
 		00135E6230BE034B006AF3A3 /* Drawing Notes */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Drawing Notes"; sourceTree = "<group>"; };
 		00185D97213F2BEF0011359B /* ColorExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorExtensions.swift; sourceTree = "<group>"; };
 		00185D99213F2C120011359B /* StringExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StringExtensions.swift; sourceTree = "<group>"; };
-		00185D9B213F2F460011359B /* Utilities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Utilities.swift; sourceTree = "<group>"; };
 		00185D9D213F2F9C0011359B /* DoubleExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoubleExtensions.swift; sourceTree = "<group>"; };
-		00185DA72140CF970011359B /* GameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
-		00185DA92140CFAB0011359B /* TeamButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamButton.swift; sourceTree = "<group>"; };
-		00185DAE214702200011359B /* FinalsBracketView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinalsBracketView.swift; sourceTree = "<group>"; };
-		002F5C222129C8D200B63F2C /* UpperBracketVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpperBracketVC.swift; sourceTree = "<group>"; };
-		002F5C242129C90B00B63F2C /* MainBracketView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainBracketView.swift; sourceTree = "<group>"; };
-		007FF569214AAFFD00A45016 /* TournamentViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TournamentViewController.swift; sourceTree = "<group>"; };
-		007FF56B214C398B00A45016 /* ReplaceSegue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplaceSegue.swift; sourceTree = "<group>"; };
 		00855EBE20D4558F0000A130 /* Casual Tournament.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Casual Tournament.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		00855EC120D4558F0000A130 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		00855EC620D4558F0000A130 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		00855ECB20D455910000A130 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		00855ECE20D455910000A130 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		00855ED020D455910000A130 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		009919DD212DBBF400D9C760 /* ConsolationBracketView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsolationBracketView.swift; sourceTree = "<group>"; };
-		009919DF212DE39200D9C760 /* LowerBracketVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LowerBracketVC.swift; sourceTree = "<group>"; };
-		009919E3213103F900D9C760 /* CreateViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateViewController.swift; sourceTree = "<group>"; };
-		00999496213976FD0012AAAE /* HomeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewController.swift; sourceTree = "<group>"; };
-		009994982139B3B90012AAAE /* HistoryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryViewController.swift; sourceTree = "<group>"; };
 		00CCCDCC30BE627D009F1029 /* CLAUDE.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = CLAUDE.md; sourceTree = "<group>"; };
-		00FAF20F2136285B00B931AF /* Tournament+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Tournament+CoreDataClass.swift"; sourceTree = "<group>"; };
-		00FAF2102136285B00B931AF /* Tournament+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Tournament+CoreDataProperties.swift"; sourceTree = "<group>"; };
-		00FAF2132136285B00B931AF /* Team+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Team+CoreDataClass.swift"; sourceTree = "<group>"; };
-		00FAF2142136285B00B931AF /* Team+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Team+CoreDataProperties.swift"; sourceTree = "<group>"; };
-		00FAF2152136285B00B931AF /* Game+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Game+CoreDataClass.swift"; sourceTree = "<group>"; };
-		00FAF2162136285B00B931AF /* Game+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Game+CoreDataProperties.swift"; sourceTree = "<group>"; };
-		00FAF240213A304100B931AF /* TourneyTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TourneyTableViewCell.swift; sourceTree = "<group>"; };
+		00CCCDD130BE6804009F1029 /* AppVersion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppVersion.swift; sourceTree = "<group>"; };
+		00CCCDD330BE6809009F1029 /* CasualTournamentApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CasualTournamentApp.swift; sourceTree = "<group>"; };
+		00CCCDD930BE680B009F1029 /* CasualTournamentTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CasualTournamentTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		00CCCDDA30BE680B009F1029 /* CasualTournamentTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = CasualTournamentTests; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		00855EBB20D4558F0000A130 /* Frameworks */ = {
@@ -90,50 +54,16 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		00CCCDD630BE680B009F1029 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		0006BEC421323F6A008EE027 /* Upper Bracket */ = {
-			isa = PBXGroup;
-			children = (
-				002F5C222129C8D200B63F2C /* UpperBracketVC.swift */,
-				002F5C242129C90B00B63F2C /* MainBracketView.swift */,
-			);
-			path = "Upper Bracket";
-			sourceTree = "<group>";
-		};
-		0006BEC521323F74008EE027 /* Lower Bracket */ = {
-			isa = PBXGroup;
-			children = (
-				009919DF212DE39200D9C760 /* LowerBracketVC.swift */,
-				009919DD212DBBF400D9C760 /* ConsolationBracketView.swift */,
-			);
-			path = "Lower Bracket";
-			sourceTree = "<group>";
-		};
-		0006BEC621323F82008EE027 /* Finals Bracket */ = {
-			isa = PBXGroup;
-			children = (
-				0006BEC221323D70008EE027 /* FinalsViewController.swift */,
-				00185DAE214702200011359B /* FinalsBracketView.swift */,
-			);
-			path = "Finals Bracket";
-			sourceTree = "<group>";
-		};
-		00185DA321404C0F0011359B /* Core Data */ = {
-			isa = PBXGroup;
-			children = (
-				0006BEC721361DB3008EE027 /* Model.xcdatamodeld */,
-				00FAF20F2136285B00B931AF /* Tournament+CoreDataClass.swift */,
-				00FAF2102136285B00B931AF /* Tournament+CoreDataProperties.swift */,
-				00FAF2132136285B00B931AF /* Team+CoreDataClass.swift */,
-				00FAF2142136285B00B931AF /* Team+CoreDataProperties.swift */,
-				00FAF2152136285B00B931AF /* Game+CoreDataClass.swift */,
-				00FAF2162136285B00B931AF /* Game+CoreDataProperties.swift */,
-			);
-			path = "Core Data";
-			sourceTree = "<group>";
-		};
 		00185DA421404C9F0011359B /* Extensions */ = {
 			isa = PBXGroup;
 			children = (
@@ -144,42 +74,11 @@
 			path = Extensions;
 			sourceTree = "<group>";
 		};
-		00185DAB2141C3A00011359B /* Views */ = {
-			isa = PBXGroup;
-			children = (
-				00185DA92140CFAB0011359B /* TeamButton.swift */,
-				00185DA72140CF970011359B /* GameView.swift */,
-			);
-			path = Views;
-			sourceTree = "<group>";
-		};
-		00185DAC2141C3B10011359B /* Other */ = {
-			isa = PBXGroup;
-			children = (
-				007FF56B214C398B00A45016 /* ReplaceSegue.swift */,
-				0006BEC0213210F6008EE027 /* Globals.swift */,
-				00185D9B213F2F460011359B /* Utilities.swift */,
-			);
-			path = Other;
-			sourceTree = "<group>";
-		};
-		00185DAD2141C3C90011359B /* Controllers */ = {
-			isa = PBXGroup;
-			children = (
-				00999496213976FD0012AAAE /* HomeViewController.swift */,
-				009919E3213103F900D9C760 /* CreateViewController.swift */,
-				009994982139B3B90012AAAE /* HistoryViewController.swift */,
-				00FAF240213A304100B931AF /* TourneyTableViewCell.swift */,
-				007FF569214AAFFD00A45016 /* TournamentViewController.swift */,
-				0006BEBC212FA623008EE027 /* TournamentPageViewController.swift */,
-			);
-			path = Controllers;
-			sourceTree = "<group>";
-		};
 		00855EB520D4558F0000A130 = {
 			isa = PBXGroup;
 			children = (
 				00855EC020D4558F0000A130 /* Tournament */,
+				00CCCDDA30BE680B009F1029 /* CasualTournamentTests */,
 				00855EBF20D4558F0000A130 /* Products */,
 				00CCCDCE30BE628C009F1029 /* Notes */,
 				00CCCDCC30BE627D009F1029 /* CLAUDE.md */,
@@ -190,6 +89,7 @@
 			isa = PBXGroup;
 			children = (
 				00855EBE20D4558F0000A130 /* Casual Tournament.app */,
+				00CCCDD930BE680B009F1029 /* CasualTournamentTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -197,19 +97,9 @@
 		00855EC020D4558F0000A130 /* Tournament */ = {
 			isa = PBXGroup;
 			children = (
-				00855EC120D4558F0000A130 /* AppDelegate.swift */,
-				00855EC520D4558F0000A130 /* Main.storyboard */,
-				00185DAD2141C3C90011359B /* Controllers */,
-				0006BEC421323F6A008EE027 /* Upper Bracket */,
-				0006BEC521323F74008EE027 /* Lower Bracket */,
-				0006BEC621323F82008EE027 /* Finals Bracket */,
-				00185DAB2141C3A00011359B /* Views */,
-				00185DA321404C0F0011359B /* Core Data */,
-				00185DAC2141C3B10011359B /* Other */,
 				00185DA421404C9F0011359B /* Extensions */,
 				00855ECB20D455910000A130 /* Assets.xcassets */,
-				00855ECD20D455910000A130 /* LaunchScreen.storyboard */,
-				00855ED020D455910000A130 /* Info.plist */,
+				00CCCDD030BE6802009F1029 /* App */,
 			);
 			path = Tournament;
 			sourceTree = "<group>";
@@ -221,6 +111,15 @@
 				00135E6230BE034B006AF3A3 /* Drawing Notes */,
 			);
 			path = Notes;
+			sourceTree = "<group>";
+		};
+		00CCCDD030BE6802009F1029 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				00CCCDD130BE6804009F1029 /* AppVersion.swift */,
+				00CCCDD330BE6809009F1029 /* CasualTournamentApp.swift */,
+			);
+			path = App;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -243,18 +142,45 @@
 			productReference = 00855EBE20D4558F0000A130 /* Casual Tournament.app */;
 			productType = "com.apple.product-type.application";
 		};
+		00CCCDD830BE680B009F1029 /* CasualTournamentTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 00CCCDDF30BE680B009F1029 /* Build configuration list for PBXNativeTarget "CasualTournamentTests" */;
+			buildPhases = (
+				00CCCDD530BE680B009F1029 /* Sources */,
+				00CCCDD630BE680B009F1029 /* Frameworks */,
+				00CCCDD730BE680B009F1029 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				00CCCDDE30BE680B009F1029 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				00CCCDDA30BE680B009F1029 /* CasualTournamentTests */,
+			);
+			name = CasualTournamentTests;
+			packageProductDependencies = (
+			);
+			productName = CasualTournamentTests;
+			productReference = 00CCCDD930BE680B009F1029 /* CasualTournamentTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
 		00855EB620D4558F0000A130 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastSwiftUpdateCheck = 0930;
+				LastSwiftUpdateCheck = 2700;
 				LastUpgradeCheck = 0930;
 				ORGANIZATIONNAME = "iTrinity, Inc.";
 				TargetAttributes = {
 					00855EBD20D4558F0000A130 = {
 						CreatedOnToolsVersion = 9.3;
+					};
+					00CCCDD830BE680B009F1029 = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = 00855EBD20D4558F0000A130;
 					};
 				};
 			};
@@ -272,6 +198,7 @@
 			projectRoot = "";
 			targets = (
 				00855EBD20D4558F0000A130 /* Casual Tournament */,
+				00CCCDD830BE680B009F1029 /* CasualTournamentTests */,
 			);
 		};
 /* End PBXProject section */
@@ -282,11 +209,16 @@
 			buildActionMask = 2147483647;
 			files = (
 				00135E6130BDFC7A006AF3A3 /* Update Notes in Resources */,
-				00855ECF20D455910000A130 /* LaunchScreen.storyboard in Resources */,
 				00CCCDCD30BE627D009F1029 /* CLAUDE.md in Resources */,
 				00855ECC20D455910000A130 /* Assets.xcassets in Resources */,
-				00855EC720D4558F0000A130 /* Main.storyboard in Resources */,
 				00135E6330BE034B006AF3A3 /* Drawing Notes in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00CCCDD730BE680B009F1029 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -297,57 +229,30 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				009994992139B3B90012AAAE /* HistoryViewController.swift in Sources */,
 				00185D9E213F2F9C0011359B /* DoubleExtensions.swift in Sources */,
-				00999497213976FD0012AAAE /* HomeViewController.swift in Sources */,
-				002F5C232129C8D200B63F2C /* UpperBracketVC.swift in Sources */,
-				00FAF21B2136285B00B931AF /* Team+CoreDataClass.swift in Sources */,
-				0006BEC1213210F6008EE027 /* Globals.swift in Sources */,
 				00185D98213F2BEF0011359B /* ColorExtensions.swift in Sources */,
-				00185DA82140CF970011359B /* GameView.swift in Sources */,
-				00FAF241213A304100B931AF /* TourneyTableViewCell.swift in Sources */,
+				00CCCDD230BE6804009F1029 /* AppVersion.swift in Sources */,
+				00CCCDD430BE6809009F1029 /* CasualTournamentApp.swift in Sources */,
 				00185D9A213F2C120011359B /* StringExtensions.swift in Sources */,
-				007FF56C214C398C00A45016 /* ReplaceSegue.swift in Sources */,
-				00FAF21C2136285B00B931AF /* Team+CoreDataProperties.swift in Sources */,
-				00185DAA2140CFAC0011359B /* TeamButton.swift in Sources */,
-				00FAF21D2136285B00B931AF /* Game+CoreDataClass.swift in Sources */,
-				002F5C252129C90B00B63F2C /* MainBracketView.swift in Sources */,
-				009919E0212DE39200D9C760 /* LowerBracketVC.swift in Sources */,
-				009919E4213103F900D9C760 /* CreateViewController.swift in Sources */,
-				0006BEC321323D70008EE027 /* FinalsViewController.swift in Sources */,
-				00185D9C213F2F470011359B /* Utilities.swift in Sources */,
-				00855EC220D4558F0000A130 /* AppDelegate.swift in Sources */,
-				009919DE212DBBF400D9C760 /* ConsolationBracketView.swift in Sources */,
-				0006BEC921361DB3008EE027 /* Model.xcdatamodeld in Sources */,
-				00FAF21E2136285B00B931AF /* Game+CoreDataProperties.swift in Sources */,
-				0006BEBD212FA623008EE027 /* TournamentPageViewController.swift in Sources */,
-				007FF56A214AAFFE00A45016 /* TournamentViewController.swift in Sources */,
-				00185DAF214702200011359B /* FinalsBracketView.swift in Sources */,
-				00FAF2172136285B00B931AF /* Tournament+CoreDataClass.swift in Sources */,
-				00FAF2182136285B00B931AF /* Tournament+CoreDataProperties.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00CCCDD530BE680B009F1029 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
-/* Begin PBXVariantGroup section */
-		00855EC520D4558F0000A130 /* Main.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				00855EC620D4558F0000A130 /* Base */,
-			);
-			name = Main.storyboard;
-			sourceTree = "<group>";
+/* Begin PBXTargetDependency section */
+		00CCCDDE30BE680B009F1029 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 00855EBD20D4558F0000A130 /* Casual Tournament */;
+			targetProxy = 00CCCDDD30BE680B009F1029 /* PBXContainerItemProxy */;
 		};
-		00855ECD20D455910000A130 /* LaunchScreen.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				00855ECE20D455910000A130 /* Base */,
-			);
-			name = LaunchScreen.storyboard;
-			sourceTree = "<group>";
-		};
-/* End PBXVariantGroup section */
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		00855ED120D455910000A130 /* Debug */ = {
@@ -469,15 +374,21 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 7MEHYYU837;
-				INFOPLIST_FILE = Tournament/Info.plist;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.itrinity-inc.Tournament";
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 4.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
@@ -487,16 +398,80 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 7MEHYYU837;
-				INFOPLIST_FILE = Tournament/Info.plist;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.itrinity-inc.Tournament";
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 4.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		00CCCDE030BE680B009F1029 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.itrinity-inc.Tournament.CasualTournamentTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Casual Tournament.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Casual Tournament";
+			};
+			name = Debug;
+		};
+		00CCCDE130BE680B009F1029 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.itrinity-inc.Tournament.CasualTournamentTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Casual Tournament.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Casual Tournament";
 			};
 			name = Release;
 		};
@@ -521,20 +496,16 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-/* End XCConfigurationList section */
-
-/* Begin XCVersionGroup section */
-		0006BEC721361DB3008EE027 /* Model.xcdatamodeld */ = {
-			isa = XCVersionGroup;
-			children = (
-				0006BEC821361DB3008EE027 /* Model.xcdatamodel */,
+		00CCCDDF30BE680B009F1029 /* Build configuration list for PBXNativeTarget "CasualTournamentTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00CCCDE030BE680B009F1029 /* Debug */,
+				00CCCDE130BE680B009F1029 /* Release */,
 			);
-			currentVersion = 0006BEC821361DB3008EE027 /* Model.xcdatamodel */;
-			path = Model.xcdatamodeld;
-			sourceTree = "<group>";
-			versionGroupType = wrapper.xcdatamodel;
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
 		};
-/* End XCVersionGroup section */
+/* End XCConfigurationList section */
 	};
 	rootObject = 00855EB620D4558F0000A130 /* Project object */;
 }
