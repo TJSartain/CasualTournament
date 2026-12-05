@@ -84,4 +84,60 @@ struct BracketDrawViewModelTests {
         // Then
         #expect(sut.layout.canvasSize.width > originalWidth)
     }
+
+    @Test func switchingSectionShowsTheLosersBracketLayout() {
+        // Given
+        let sut = BracketDrawViewModel(competitorCount: 4)
+        #expect(sut.layout.rounds.map(\.count) == [4, 2, 1])
+
+        // When
+        sut.selectedSection = .losers
+
+        // Then
+        #expect(sut.layout.rounds.map(\.count) == [2, 2, 1])
+    }
+
+    @Test func tappingALiveCompetitorAdvancesThemAndDropsTheOpponentIntoTheLosersBracket() {
+        // Given
+        let sut = BracketDrawViewModel(competitorCount: 4)
+        let match = sut.layout.rounds[0]
+        let loserID = match[1].competitor?.id
+
+        // When
+        sut.competitorTapped(match[0])
+
+        // Then
+        #expect(sut.layout.rounds[0][0].outcome == .won)
+        #expect(sut.layout.rounds[0][1].outcome == .lost)
+
+        sut.selectedSection = .losers
+        #expect(sut.layout.rounds[0].contains { $0.competitor?.id == loserID })
+    }
+
+    @Test func tappingTheWinnerAgainUndoesTheResult() {
+        // Given
+        let sut = BracketDrawViewModel(competitorCount: 4)
+        let node = sut.layout.rounds[0][0]
+        sut.competitorTapped(node)
+        #expect(sut.layout.rounds[0][0].outcome == .won)
+
+        // When
+        sut.competitorTapped(node)
+
+        // Then
+        #expect(sut.layout.rounds[0][0].outcome == .undecided)
+    }
+
+    @Test func changingCompetitorCountClearsDecidedResults() {
+        // Given
+        let sut = BracketDrawViewModel(competitorCount: 4)
+        sut.competitorTapped(sut.layout.rounds[0][0])
+        #expect(sut.layout.rounds[0][0].outcome == .won)
+
+        // When
+        sut.competitorCount = 8
+
+        // Then
+        #expect(sut.layout.rounds.flatMap { $0 }.allSatisfy { $0.outcome == .undecided })
+    }
 }

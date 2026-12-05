@@ -17,13 +17,19 @@ struct BracketDrawView: View {
 
     var body: some View {
         ZoomableScrollView(contentSize: viewModel.layout.canvasSize) {
-            BracketCanvasDrawView(layout: viewModel.layout, style: viewModel.style)
+            BracketCanvasDrawView(layout: viewModel.layout, style: viewModel.style) { node in
+                viewModel.competitorTapped(node)
+            }
         }
         .background(AppColors.background)
-        .navigationTitle("Bracket Draw")
+        .navigationTitle("Bracket Draw — \(viewModel.selectedSection.title)")
         .navigationBarTitleDisplayMode(.inline)
         .overlay(alignment: .top) {
             BracketControlsOverlay(
+                section: Binding(
+                    get: { viewModel.selectedSection },
+                    set: { viewModel.selectedSection = $0 }
+                ),
                 competitorCount: Binding(
                     get: { viewModel.competitorCount },
                     set: { viewModel.competitorCount = $0 }

@@ -37,7 +37,7 @@ struct BracketCanvas: View {
                 var path = Path()
                 path.move(to: winnerLine.start)
                 path.addLine(to: winnerLine.end)
-                context.stroke(path, with: .color(AppColors.accent), lineWidth: 1)
+                context.stroke(path, with: .color(AppColors.accent), style: StrokeStyle(lineWidth: 1, lineCap: .square))
             }
             .allowsHitTesting(false)
 

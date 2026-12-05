@@ -65,13 +65,32 @@ enum BracketDrawBuilder {
 
     // MARK: - Layout
 
+    /// Lays a single-elimination bracket out left to right with no results applied —
+    /// every match beyond round 0 is left undecided. A thin convenience over
+    /// `makeWinnersLayout(field:results:section:style:)` for callers that only need a
+    /// plain drawing (and the geometry tests that pin down its shape).
+    static func makeLayout(field: [BracketCompetitor], style: BracketStyle) -> BracketLayout {
+        makeWinnersLayout(field: field, style: style).layout
+    }
+
     /// Lays every round out left to right. Round 0 holds the actual field, evenly
     /// spaced; each later round's slot sits at the vertical midpoint of its two
     /// feeders' bottom borders, which is what gives the drawing its standard stair-step
-    /// connector shape.
-    static func makeLayout(field: [BracketCompetitor], style: BracketStyle) -> BracketLayout {
+    /// connector shape. `results` supplies the winner's id for any match the caller has
+    /// decided; a match is only resolved from `results` when both entrants are live
+    /// (non-bye) competitors — bye matches always auto-advance regardless.
+    ///
+    /// Also returns every match's loser (including byes, which "lose" as a bye), keyed
+    /// by the same `BracketMatchID` the winner slot carries — this is how
+    /// `DoubleEliminationBuilder` seeds the losers bracket's drop-in slots.
+    static func makeWinnersLayout(
+        field: [BracketCompetitor],
+        results: [BracketMatchID: UUID] = [:],
+        section: BracketSection = .winners,
+        style: BracketStyle
+    ) -> (layout: BracketLayout, losers: [BracketMatchID: BracketCompetitor?], appliedResults: [BracketMatchID: UUID]) {
         guard field.count >= 2, (field.count & (field.count - 1)) == 0 else {
-            return .empty
+            return (.empty, [:], [:])
         }
 
         let roundCount = field.count.trailingZeroBitCount + 1 // +1 for the champion round
@@ -81,13 +100,18 @@ enum BracketDrawBuilder {
         for (index, competitor) in field.enumerated() {
             let top = style.canvasMargin + CGFloat(index) * (style.slotHeight + style.verticalSpacing)
             let frame = CGRect(x: style.canvasMargin, y: top, width: style.slotWidth, height: style.slotHeight)
-            firstRoundNodes.append(BracketSlotNode(id: UUID(), round: 0, indexInRound: index, competitor: competitor, frame: frame))
+            let matchID = BracketMatchID(section: section, column: 0, index: index / 2)
+            firstRoundNodes.append(BracketSlotNode(
+                id: UUID(), round: 0, indexInRound: index, competitor: competitor, frame: frame, matchID: matchID
+            ))
             previousBottoms.append(frame.maxY)
         }
 
         var rounds: [[BracketSlotNode]] = [firstRoundNodes]
         var connectors: [BracketConnector] = []
         var previousNodes = firstRoundNodes
+        var losers: [BracketMatchID: BracketCompetitor?] = [:]
+        var appliedResults: [BracketMatchID: UUID] = [:]
 
         for round in 1 ..< roundCount {
             let x = style.canvasMargin + CGFloat(round) * (style.slotWidth + style.horizontalSpacing)
@@ -101,9 +125,23 @@ enum BracketDrawBuilder {
                 let bottomFeederBottom = previousBottoms[index * 2 + 1]
                 let destinationBottom = (topFeederBottom + bottomFeederBottom) / 2
 
+                let feederMatchID = BracketMatchID(section: section, column: round - 1, index: index)
+                let decision = decideMatch(top: topFeeder.competitor, bottom: bottomFeeder.competitor, matchID: feederMatchID, results: results)
+                losers[feederMatchID] = decision.loser
+                if decision.usedResult, let winnerID = results[feederMatchID] {
+                    appliedResults[feederMatchID] = winnerID
+                }
+                // The feeders already live in `rounds`, appended on a prior iteration (or
+                // as the initial field, for round 1) — update their outcome in place now
+                // that their match is decided.
+                rounds[round - 1][index * 2].outcome = outcome(of: topFeeder.competitor, decision: decision)
+                rounds[round - 1][index * 2 + 1].outcome = outcome(of: bottomFeeder.competitor, decision: decision)
+
                 let frame = CGRect(x: x, y: destinationBottom - style.slotHeight, width: style.slotWidth, height: style.slotHeight)
-                let competitor = advancedCompetitor(top: topFeeder.competitor, bottom: bottomFeeder.competitor)
-                nodes.append(BracketSlotNode(id: UUID(), round: round, indexInRound: index, competitor: competitor, frame: frame))
+                let destinationMatchID = round < roundCount - 1 ? BracketMatchID(section: section, column: round, index: index / 2) : nil
+                nodes.append(BracketSlotNode(
+                    id: UUID(), round: round, indexInRound: index, competitor: decision.winner, frame: frame, matchID: destinationMatchID
+                ))
                 bottoms.append(destinationBottom)
 
                 connectors.append(BracketConnector(
@@ -121,21 +159,49 @@ enum BracketDrawBuilder {
         let width = style.canvasMargin * 2 + CGFloat(roundCount) * style.slotWidth + CGFloat(roundCount - 1) * style.horizontalSpacing
         let height = style.canvasMargin * 2 + CGFloat(field.count) * style.slotHeight + CGFloat(field.count - 1) * style.verticalSpacing
 
-        return BracketLayout(rounds: rounds, connectors: connectors, canvasSize: CGSize(width: width, height: height))
+        let layout = BracketLayout(rounds: rounds, connectors: connectors, canvasSize: CGSize(width: width, height: height))
+        return (layout, losers, appliedResults)
     }
 
-    /// A bye auto-advances its opponent with no score; two live (or two TBD) competitors
-    /// leave the destination slot empty until a result is entered.
-    private static func advancedCompetitor(top: BracketCompetitor?, bottom: BracketCompetitor?) -> BracketCompetitor? {
+    /// A bye auto-advances its opponent with no score; two live competitors need a
+    /// decided `results` entry (matching one of their ids) to produce a winner, and
+    /// two TBD/undecided competitors leave both the winner and loser undetermined.
+    /// `usedResult` is true only when the winner came from a live-vs-live `results`
+    /// lookup — callers use it to prune stale entries from a stored results dictionary.
+    static func decideMatch(
+        top: BracketCompetitor?,
+        bottom: BracketCompetitor?,
+        matchID: BracketMatchID,
+        results: [BracketMatchID: UUID]
+    ) -> (winner: BracketCompetitor?, loser: BracketCompetitor?, usedResult: Bool) {
         switch (top, bottom) {
         case let (.some(top), .some(bottom)) where top.isBye && bottom.isBye:
-            return .bye()
+            return (.bye(), .bye(), false)
         case let (.some(top), .some(bottom)) where top.isBye:
-            return bottom
+            return (bottom, top, false)
         case let (.some(top), .some(bottom)) where bottom.isBye:
-            return top
+            return (top, bottom, false)
+        case let (.some(top), .some(bottom)):
+            guard let winnerID = results[matchID] else { return (nil, nil, false) }
+            if winnerID == top.id { return (top, bottom, true) }
+            if winnerID == bottom.id { return (bottom, top, true) }
+            return (nil, nil, false)
         default:
-            return nil
+            return (nil, nil, false)
         }
+    }
+
+    /// Whether `competitor` was the winner or loser of a already-`decideMatch`-resolved
+    /// match — drives the bold/dim styling that distinguishes a decided result from one
+    /// still awaiting a tap. Shared by the winners-bracket loop above and by
+    /// `DoubleEliminationBuilder`'s losers-bracket and finals loops.
+    static func outcome(
+        of competitor: BracketCompetitor?,
+        decision: (winner: BracketCompetitor?, loser: BracketCompetitor?, usedResult: Bool)
+    ) -> SlotOutcome {
+        guard let competitor else { return .undecided }
+        if let winner = decision.winner, winner.id == competitor.id { return .won }
+        if let loser = decision.loser, loser.id == competitor.id { return .lost }
+        return .undecided
     }
 }

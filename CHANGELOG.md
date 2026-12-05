@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented here.
 
+## 2.1.0
+
+Double elimination in the Bracket Draw demo.
+
+- The demo now plays out a full double-elimination draw: tapping a
+  competitor decides their match and drops the loser into a losers
+  bracket, built from the same `BracketCompetitor`/`BracketStyle` field as
+  the winners bracket.
+- Added a small finals bracket (grand final plus a conditional,
+  dashed-until-required bracket-reset game) that determines the overall
+  champion per standard double-elimination rules.
+- The controls overlay gained a Winners/Losers/Finals picker to switch
+  between the three brackets, all sharing the same look, geometry, and
+  tap-to-decide behavior.
+- Fixed every bracket drawing's connector lines so corners render as one
+  continuous line instead of a piecewise, notched join.
+
 ## 2.0.0
 
 Full rewrite to SwiftUI + SwiftData + MVVM+, per `CLAUDE.md`.

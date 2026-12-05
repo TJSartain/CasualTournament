@@ -10,6 +10,9 @@
 		00135E6130BDFC7A006AF3A3 /* Update Notes in Resources */ = {isa = PBXBuildFile; fileRef = 00135E6030BDFC7A006AF3A3 /* Update Notes */; };
 		00135E6330BE034B006AF3A3 /* Drawing Notes in Resources */ = {isa = PBXBuildFile; fileRef = 00135E6230BE034B006AF3A3 /* Drawing Notes */; };
 		00855ECC20D455910000A130 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 00855ECB20D455910000A130 /* Assets.xcassets */; };
+		0095C2FC30C3AF710062A152 /* Bracket Notes in Resources */ = {isa = PBXBuildFile; fileRef = 0095C2FB30C3AF710062A152 /* Bracket Notes */; };
+		0095C2FE30C3B2990062A152 /* BracketMatchID.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0095C2FD30C3B2990062A152 /* BracketMatchID.swift */; };
+		0095C30030C3B6070062A152 /* DoubleEliminationBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0095C2FF30C3B6070062A152 /* DoubleEliminationBuilder.swift */; };
 		00CCCDCD30BE627D009F1029 /* CLAUDE.md in Resources */ = {isa = PBXBuildFile; fileRef = 00CCCDCC30BE627D009F1029 /* CLAUDE.md */; };
 		00CCCDD230BE6804009F1029 /* AppVersion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCDD130BE6804009F1029 /* AppVersion.swift */; };
 		00CCCDD430BE6809009F1029 /* CasualTournamentApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCDD330BE6809009F1029 /* CasualTournamentApp.swift */; };
@@ -31,6 +34,32 @@
 		00CCCE1D30BE6FF8009F1029 /* HistoryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE1C30BE6FF8009F1029 /* HistoryViewModel.swift */; };
 		00CCCE1F30BE6FFB009F1029 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE1E30BE6FFB009F1029 /* HistoryView.swift */; };
 		00CCCE2130BE7001009F1029 /* AppCoordinatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE2030BE7001009F1029 /* AppCoordinatorView.swift */; };
+		00CCCE2B30BF0665009F1029 /* TeamDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE2A30BF0665009F1029 /* TeamDraft.swift */; };
+		00CCCE2D30BF066F009F1029 /* CreateTournamentViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE2C30BF066F009F1029 /* CreateTournamentViewModel.swift */; };
+		00CCCE2F30BF068B009F1029 /* CreateTournamentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE2E30BF068B009F1029 /* CreateTournamentView.swift */; };
+		00CCCE3730BF07CF009F1029 /* BracketGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE3630BF07CF009F1029 /* BracketGeometry.swift */; };
+		00CCCE3930BF07D9009F1029 /* UpperBracketLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE3830BF07D9009F1029 /* UpperBracketLayout.swift */; };
+		00CCCE3B30BF07F8009F1029 /* LowerBracketLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE3A30BF07F8009F1029 /* LowerBracketLayout.swift */; };
+		00CCCE3D30BF080B009F1029 /* FinalsLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE3C30BF080B009F1029 /* FinalsLayout.swift */; };
+		00CCCE3F30BF0830009F1029 /* TeamBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE3E30BF0830009F1029 /* TeamBadge.swift */; };
+		00CCCE4130BF0838009F1029 /* GameConnectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE4030BF0838009F1029 /* GameConnectorView.swift */; };
+		00CCCE4330BF087F009F1029 /* TournamentViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE4230BF087F009F1029 /* TournamentViewModel.swift */; };
+		00CCCE4530BF0887009F1029 /* BracketCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE4430BF0887009F1029 /* BracketCanvas.swift */; };
+		00CCCE4730BF088D009F1029 /* UpperBracketPageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE4630BF088D009F1029 /* UpperBracketPageView.swift */; };
+		00CCCE4930BF0893009F1029 /* LowerBracketPageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE4830BF0893009F1029 /* LowerBracketPageView.swift */; };
+		00CCCE4B30BF08A1009F1029 /* FinalsPageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE4A30BF08A1009F1029 /* FinalsPageView.swift */; };
+		00CCCE4D30BF08A6009F1029 /* TournamentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE4C30BF08A6009F1029 /* TournamentView.swift */; };
+		00CCCE5930BF5458009F1029 /* BracketCompetitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE5830BF5458009F1029 /* BracketCompetitor.swift */; };
+		00CCCE5B30BF545B009F1029 /* BracketStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE5A30BF545B009F1029 /* BracketStyle.swift */; };
+		00CCCE5D30BF545F009F1029 /* BracketLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE5C30BF545F009F1029 /* BracketLayout.swift */; };
+		00CCCE5F30BF5470009F1029 /* BracketDrawBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE5E30BF5470009F1029 /* BracketDrawBuilder.swift */; };
+		00CCCE6230BF5476009F1029 /* BracketLinesShape.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE6130BF5476009F1029 /* BracketLinesShape.swift */; };
+		00CCCE6430BF547C009F1029 /* BracketSlotView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE6330BF547C009F1029 /* BracketSlotView.swift */; };
+		00CCCE6630BF5480009F1029 /* BracketCanvasDrawView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE6530BF5480009F1029 /* BracketCanvasDrawView.swift */; };
+		00CCCE6830BF5488009F1029 /* ZoomableScrollView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE6730BF5488009F1029 /* ZoomableScrollView.swift */; };
+		00CCCE6B30BF548D009F1029 /* BracketDrawViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE6A30BF548D009F1029 /* BracketDrawViewModel.swift */; };
+		00CCCE6D30BF5491009F1029 /* BracketDrawView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE6C30BF5491009F1029 /* BracketDrawView.swift */; };
+		00CCCE7430BF5A30009F1029 /* BracketControlsOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CCCE7330BF5A30009F1029 /* BracketControlsOverlay.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -48,6 +77,9 @@
 		00135E6230BE034B006AF3A3 /* Drawing Notes */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Drawing Notes"; sourceTree = "<group>"; };
 		00855EBE20D4558F0000A130 /* Casual Tournament.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Casual Tournament.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		00855ECB20D455910000A130 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0095C2FB30C3AF710062A152 /* Bracket Notes */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Bracket Notes"; sourceTree = "<group>"; };
+		0095C2FD30C3B2990062A152 /* BracketMatchID.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BracketMatchID.swift; sourceTree = "<group>"; };
+		0095C2FF30C3B6070062A152 /* DoubleEliminationBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoubleEliminationBuilder.swift; sourceTree = "<group>"; };
 		00CCCDCC30BE627D009F1029 /* CLAUDE.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = CLAUDE.md; sourceTree = "<group>"; };
 		00CCCDD130BE6804009F1029 /* AppVersion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppVersion.swift; sourceTree = "<group>"; };
 		00CCCDD330BE6809009F1029 /* CasualTournamentApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CasualTournamentApp.swift; sourceTree = "<group>"; };
@@ -70,6 +102,32 @@
 		00CCCE1C30BE6FF8009F1029 /* HistoryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryViewModel.swift; sourceTree = "<group>"; };
 		00CCCE1E30BE6FFB009F1029 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
 		00CCCE2030BE7001009F1029 /* AppCoordinatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCoordinatorView.swift; sourceTree = "<group>"; };
+		00CCCE2A30BF0665009F1029 /* TeamDraft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamDraft.swift; sourceTree = "<group>"; };
+		00CCCE2C30BF066F009F1029 /* CreateTournamentViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateTournamentViewModel.swift; sourceTree = "<group>"; };
+		00CCCE2E30BF068B009F1029 /* CreateTournamentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateTournamentView.swift; sourceTree = "<group>"; };
+		00CCCE3630BF07CF009F1029 /* BracketGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BracketGeometry.swift; sourceTree = "<group>"; };
+		00CCCE3830BF07D9009F1029 /* UpperBracketLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpperBracketLayout.swift; sourceTree = "<group>"; };
+		00CCCE3A30BF07F8009F1029 /* LowerBracketLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LowerBracketLayout.swift; sourceTree = "<group>"; };
+		00CCCE3C30BF080B009F1029 /* FinalsLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinalsLayout.swift; sourceTree = "<group>"; };
+		00CCCE3E30BF0830009F1029 /* TeamBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamBadge.swift; sourceTree = "<group>"; };
+		00CCCE4030BF0838009F1029 /* GameConnectorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameConnectorView.swift; sourceTree = "<group>"; };
+		00CCCE4230BF087F009F1029 /* TournamentViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TournamentViewModel.swift; sourceTree = "<group>"; };
+		00CCCE4430BF0887009F1029 /* BracketCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BracketCanvas.swift; sourceTree = "<group>"; };
+		00CCCE4630BF088D009F1029 /* UpperBracketPageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpperBracketPageView.swift; sourceTree = "<group>"; };
+		00CCCE4830BF0893009F1029 /* LowerBracketPageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LowerBracketPageView.swift; sourceTree = "<group>"; };
+		00CCCE4A30BF08A1009F1029 /* FinalsPageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinalsPageView.swift; sourceTree = "<group>"; };
+		00CCCE4C30BF08A6009F1029 /* TournamentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TournamentView.swift; sourceTree = "<group>"; };
+		00CCCE5830BF5458009F1029 /* BracketCompetitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BracketCompetitor.swift; sourceTree = "<group>"; };
+		00CCCE5A30BF545B009F1029 /* BracketStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BracketStyle.swift; sourceTree = "<group>"; };
+		00CCCE5C30BF545F009F1029 /* BracketLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BracketLayout.swift; sourceTree = "<group>"; };
+		00CCCE5E30BF5470009F1029 /* BracketDrawBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BracketDrawBuilder.swift; sourceTree = "<group>"; };
+		00CCCE6130BF5476009F1029 /* BracketLinesShape.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BracketLinesShape.swift; sourceTree = "<group>"; };
+		00CCCE6330BF547C009F1029 /* BracketSlotView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BracketSlotView.swift; sourceTree = "<group>"; };
+		00CCCE6530BF5480009F1029 /* BracketCanvasDrawView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BracketCanvasDrawView.swift; sourceTree = "<group>"; };
+		00CCCE6730BF5488009F1029 /* ZoomableScrollView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZoomableScrollView.swift; sourceTree = "<group>"; };
+		00CCCE6A30BF548D009F1029 /* BracketDrawViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BracketDrawViewModel.swift; sourceTree = "<group>"; };
+		00CCCE6C30BF5491009F1029 /* BracketDrawView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BracketDrawView.swift; sourceTree = "<group>"; };
+		00CCCE7330BF5A30009F1029 /* BracketControlsOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BracketControlsOverlay.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -133,6 +191,7 @@
 			children = (
 				00135E6030BDFC7A006AF3A3 /* Update Notes */,
 				00135E6230BE034B006AF3A3 /* Drawing Notes */,
+				0095C2FB30C3AF710062A152 /* Bracket Notes */,
 			);
 			path = Notes;
 			sourceTree = "<group>";
@@ -188,6 +247,7 @@
 				00CCCDF330BE6C2D009F1029 /* Team.swift */,
 				00CCCDF530BE6C30009F1029 /* Game.swift */,
 				00CCCDF730BE6C33009F1029 /* Tournament.swift */,
+				00CCCE5730BF5458009F1029 /* BracketDraw */,
 			);
 			path = Domain;
 			sourceTree = "<group>";
@@ -206,6 +266,8 @@
 			isa = PBXGroup;
 			children = (
 				00CCCDF930BE6C3D009F1029 /* BracketConfiguration.swift */,
+				00CCCE5E30BF5470009F1029 /* BracketDrawBuilder.swift */,
+				0095C2FF30C3B6070062A152 /* DoubleEliminationBuilder.swift */,
 			);
 			path = Bracket;
 			sourceTree = "<group>";
@@ -225,6 +287,9 @@
 			children = (
 				00CCCE0C30BE6FDD009F1029 /* Home */,
 				00CCCE0D30BE6FDD009F1029 /* History */,
+				00CCCE2830BF0662009F1029 /* Create */,
+				00CCCE3230BF07C6009F1029 /* Tournament */,
+				00CCCE6930BF548D009F1029 /* BracketDraw */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -233,6 +298,8 @@
 			isa = PBXGroup;
 			children = (
 				00CCCE1A30BE6FF4009F1029 /* TournamentRow.swift */,
+				00CCCE3330BF07C7009F1029 /* Bracket */,
+				00CCCE6030BF5476009F1029 /* BracketDraw */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -253,6 +320,82 @@
 				00CCCE1E30BE6FFB009F1029 /* HistoryView.swift */,
 			);
 			path = History;
+			sourceTree = "<group>";
+		};
+		00CCCE2830BF0662009F1029 /* Create */ = {
+			isa = PBXGroup;
+			children = (
+				00CCCE2A30BF0665009F1029 /* TeamDraft.swift */,
+				00CCCE2C30BF066F009F1029 /* CreateTournamentViewModel.swift */,
+				00CCCE2E30BF068B009F1029 /* CreateTournamentView.swift */,
+			);
+			path = Create;
+			sourceTree = "<group>";
+		};
+		00CCCE3230BF07C6009F1029 /* Tournament */ = {
+			isa = PBXGroup;
+			children = (
+				00CCCE3530BF07C9009F1029 /* Layout */,
+				00CCCE4230BF087F009F1029 /* TournamentViewModel.swift */,
+				00CCCE4630BF088D009F1029 /* UpperBracketPageView.swift */,
+				00CCCE4830BF0893009F1029 /* LowerBracketPageView.swift */,
+				00CCCE4A30BF08A1009F1029 /* FinalsPageView.swift */,
+				00CCCE4C30BF08A6009F1029 /* TournamentView.swift */,
+			);
+			path = Tournament;
+			sourceTree = "<group>";
+		};
+		00CCCE3330BF07C7009F1029 /* Bracket */ = {
+			isa = PBXGroup;
+			children = (
+				00CCCE3E30BF0830009F1029 /* TeamBadge.swift */,
+				00CCCE4030BF0838009F1029 /* GameConnectorView.swift */,
+				00CCCE4430BF0887009F1029 /* BracketCanvas.swift */,
+			);
+			path = Bracket;
+			sourceTree = "<group>";
+		};
+		00CCCE3530BF07C9009F1029 /* Layout */ = {
+			isa = PBXGroup;
+			children = (
+				00CCCE3630BF07CF009F1029 /* BracketGeometry.swift */,
+				00CCCE3830BF07D9009F1029 /* UpperBracketLayout.swift */,
+				00CCCE3A30BF07F8009F1029 /* LowerBracketLayout.swift */,
+				00CCCE3C30BF080B009F1029 /* FinalsLayout.swift */,
+			);
+			path = Layout;
+			sourceTree = "<group>";
+		};
+		00CCCE5730BF5458009F1029 /* BracketDraw */ = {
+			isa = PBXGroup;
+			children = (
+				00CCCE5830BF5458009F1029 /* BracketCompetitor.swift */,
+				00CCCE5A30BF545B009F1029 /* BracketStyle.swift */,
+				00CCCE5C30BF545F009F1029 /* BracketLayout.swift */,
+				0095C2FD30C3B2990062A152 /* BracketMatchID.swift */,
+			);
+			path = BracketDraw;
+			sourceTree = "<group>";
+		};
+		00CCCE6030BF5476009F1029 /* BracketDraw */ = {
+			isa = PBXGroup;
+			children = (
+				00CCCE6130BF5476009F1029 /* BracketLinesShape.swift */,
+				00CCCE6330BF547C009F1029 /* BracketSlotView.swift */,
+				00CCCE6530BF5480009F1029 /* BracketCanvasDrawView.swift */,
+				00CCCE6730BF5488009F1029 /* ZoomableScrollView.swift */,
+				00CCCE7330BF5A30009F1029 /* BracketControlsOverlay.swift */,
+			);
+			path = BracketDraw;
+			sourceTree = "<group>";
+		};
+		00CCCE6930BF548D009F1029 /* BracketDraw */ = {
+			isa = PBXGroup;
+			children = (
+				00CCCE6A30BF548D009F1029 /* BracketDrawViewModel.swift */,
+				00CCCE6C30BF5491009F1029 /* BracketDrawView.swift */,
+			);
+			path = BracketDraw;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -342,6 +485,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				00135E6130BDFC7A006AF3A3 /* Update Notes in Resources */,
+				0095C2FC30C3AF710062A152 /* Bracket Notes in Resources */,
 				00CCCDCD30BE627D009F1029 /* CLAUDE.md in Resources */,
 				00855ECC20D455910000A130 /* Assets.xcassets in Resources */,
 				00135E6330BE034B006AF3A3 /* Drawing Notes in Resources */,
@@ -362,25 +506,53 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				00CCCE4B30BF08A1009F1029 /* FinalsPageView.swift in Sources */,
+				00CCCE3730BF07CF009F1029 /* BracketGeometry.swift in Sources */,
+				00CCCE2F30BF068B009F1029 /* CreateTournamentView.swift in Sources */,
+				0095C2FE30C3B2990062A152 /* BracketMatchID.swift in Sources */,
 				00CCCE1530BE6FE7009F1029 /* DependencyContainer.swift in Sources */,
+				00CCCE4330BF087F009F1029 /* TournamentViewModel.swift in Sources */,
 				00CCCE1D30BE6FF8009F1029 /* HistoryViewModel.swift in Sources */,
+				00CCCE5B30BF545B009F1029 /* BracketStyle.swift in Sources */,
+				00CCCE3930BF07D9009F1029 /* UpperBracketLayout.swift in Sources */,
+				00CCCE6830BF5488009F1029 /* ZoomableScrollView.swift in Sources */,
+				00CCCE7430BF5A30009F1029 /* BracketControlsOverlay.swift in Sources */,
+				00CCCE3D30BF080B009F1029 /* FinalsLayout.swift in Sources */,
+				00CCCE4D30BF08A6009F1029 /* TournamentView.swift in Sources */,
+				00CCCE6230BF5476009F1029 /* BracketLinesShape.swift in Sources */,
 				00CCCDFA30BE6C3D009F1029 /* BracketConfiguration.swift in Sources */,
 				00CCCDF830BE6C33009F1029 /* Tournament.swift in Sources */,
+				00CCCE5F30BF5470009F1029 /* BracketDrawBuilder.swift in Sources */,
 				00CCCE1B30BE6FF4009F1029 /* TournamentRow.swift in Sources */,
 				00CCCE1330BE6FE3009F1029 /* AppCoordinator.swift in Sources */,
+				00CCCE4930BF0893009F1029 /* LowerBracketPageView.swift in Sources */,
 				00CCCDF430BE6C2D009F1029 /* Team.swift in Sources */,
 				00CCCDFE30BE6C57009F1029 /* PersistenceService.swift in Sources */,
+				00CCCE4130BF0838009F1029 /* GameConnectorView.swift in Sources */,
+				00CCCE6430BF547C009F1029 /* BracketSlotView.swift in Sources */,
 				00CCCDD230BE6804009F1029 /* AppVersion.swift in Sources */,
 				00CCCE1130BE6FE0009F1029 /* AppRoute.swift in Sources */,
 				00CCCDF630BE6C30009F1029 /* Game.swift in Sources */,
+				00CCCE2D30BF066F009F1029 /* CreateTournamentViewModel.swift in Sources */,
+				00CCCE3F30BF0830009F1029 /* TeamBadge.swift in Sources */,
+				00CCCE4530BF0887009F1029 /* BracketCanvas.swift in Sources */,
 				00CCCDEA30BE68F4009F1029 /* AppColors.swift in Sources */,
+				00CCCE4730BF088D009F1029 /* UpperBracketPageView.swift in Sources */,
 				00CCCE1F30BE6FFB009F1029 /* HistoryView.swift in Sources */,
 				00CCCDD430BE6809009F1029 /* CasualTournamentApp.swift in Sources */,
+				00CCCE5D30BF545F009F1029 /* BracketLayout.swift in Sources */,
+				00CCCE2B30BF0665009F1029 /* TeamDraft.swift in Sources */,
+				0095C30030C3B6070062A152 /* DoubleEliminationBuilder.swift in Sources */,
 				00CCCDEC30BE68F9009F1029 /* TeamColorPalette.swift in Sources */,
+				00CCCE6B30BF548D009F1029 /* BracketDrawViewModel.swift in Sources */,
+				00CCCE6D30BF5491009F1029 /* BracketDrawView.swift in Sources */,
 				00CCCDFC30BE6C52009F1029 /* TournamentService.swift in Sources */,
+				00CCCE6630BF5480009F1029 /* BracketCanvasDrawView.swift in Sources */,
 				00CCCE1930BE6FEE009F1029 /* HomeView.swift in Sources */,
 				00CCCE1730BE6FEA009F1029 /* HomeViewModel.swift in Sources */,
+				00CCCE5930BF5458009F1029 /* BracketCompetitor.swift in Sources */,
 				00CCCDE830BE68F2009F1029 /* Color+Hex.swift in Sources */,
+				00CCCE3B30BF07F8009F1029 /* LowerBracketLayout.swift in Sources */,
 				00CCCE2130BE7001009F1029 /* AppCoordinatorView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
