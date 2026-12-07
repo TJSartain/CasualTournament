@@ -173,7 +173,8 @@ enum BracketDrawBuilder {
                 let destinationMatchID = round < roundCount - 1 ? BracketMatchID(section: section, column: round, index: index / 2) : nil
                 nodes.append(BracketSlotNode(
                     id: UUID(), round: round, indexInRound: index, competitor: decision.winner, frame: frame,
-                    matchID: destinationMatchID, matchLabel: destinationMatchID.map { "\(number(for: $0))" }
+                    matchID: destinationMatchID, matchLabel: destinationMatchID.map { "\(number(for: $0))" },
+                    placeholder: decision.winner == nil ? "Winner of Game \(number(for: feederMatchID))" : nil
                 ))
                 bottoms.append(destinationBottom)
 

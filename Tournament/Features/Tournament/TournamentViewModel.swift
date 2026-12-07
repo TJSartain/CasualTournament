@@ -68,7 +68,7 @@ final class TournamentViewModel: BracketInteracting {
         rebuildBrackets()
     }
 
-    func recordWin(matchID: BracketMatchID, winner: BracketCompetitor, winnerScore: Int, loserScore: Int) {
+    func recordWin(matchID: BracketMatchID, winner: BracketCompetitor, winnerScore: Int?, loserScore: Int?) {
         guard let winnerTeam = tournament.team(withCompetitorID: winner.id) else { return }
         tournamentService.recordWin(matchID: matchID, winner: winnerTeam, winnerScore: winnerScore, loserScore: loserScore, in: tournament)
         persistenceService.save()

@@ -20,7 +20,7 @@ protocol TournamentServiceProtocol {
         isDoubleElimination: Bool, thirdPlaceRanking: ThirdPlaceRanking
     ) -> Tournament
     func brackets(for tournament: Tournament, style: BracketStyle) -> DoubleEliminationBrackets
-    func recordWin(matchID: BracketMatchID, winner: Team, winnerScore: Int, loserScore: Int, in tournament: Tournament)
+    func recordWin(matchID: BracketMatchID, winner: Team, winnerScore: Int?, loserScore: Int?, in tournament: Tournament)
     func undoResult(_ matchID: BracketMatchID, in tournament: Tournament)
     func hasEnded(_ tournament: Tournament) -> Bool
 }
@@ -78,7 +78,7 @@ final class LiveTournamentService: TournamentServiceProtocol {
 
     // MARK: - Recording results
 
-    func recordWin(matchID: BracketMatchID, winner: Team, winnerScore: Int, loserScore: Int, in tournament: Tournament) {
+    func recordWin(matchID: BracketMatchID, winner: Team, winnerScore: Int?, loserScore: Int?, in tournament: Tournament) {
         tournament.games.removeAll { $0.matchID == matchID }
         let number = (tournament.games.map(\.number).max() ?? 0) + 1
         let game = Game(
@@ -117,10 +117,11 @@ final class LiveTournamentService: TournamentServiceProtocol {
         var results: [BracketMatchID: UUID] = [:]
         var scores: [BracketMatchID: BracketMatchScore] = [:]
         for game in tournament.games {
-            guard let matchID = game.matchID, let winnerID = game.winnerCompetitorID,
-                  let winnerScore = game.winnerScore, let loserScore = game.loserScore else { continue }
+            guard let matchID = game.matchID, let winnerID = game.winnerCompetitorID else { continue }
             results[matchID] = winnerID
-            scores[matchID] = BracketMatchScore(winnerScore: winnerScore, loserScore: loserScore)
+            if let winnerScore = game.winnerScore, let loserScore = game.loserScore {
+                scores[matchID] = BracketMatchScore(winnerScore: winnerScore, loserScore: loserScore)
+            }
         }
         return (results, scores)
     }

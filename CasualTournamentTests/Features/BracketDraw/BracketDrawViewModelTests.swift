@@ -160,6 +160,21 @@ struct BracketDrawViewModelTests {
         #expect(sut.matchInfo(for: sut.layout.rounds[0][0])?.hasExistingResult == true)
     }
 
+    @Test func matchInfoReturnsNilForAByeMatchSinceAnAutoAdvanceCannotBeUndone() {
+        // Given — 5 competitors rounds up to 8, so seed 1 draws a bye at round 0 index 0
+        let sut = BracketDrawViewModel(competitorCount: 5)
+        let realSlot = sut.layout.rounds[0][0]
+        let byeSlot = sut.layout.rounds[0][1]
+        #expect(realSlot.competitor?.isBye == false)
+        #expect(byeSlot.competitor?.isBye == true)
+
+        // Then — the auto-advance already happened with no result to undo, so neither
+        // slot of the bye match offers a tap-to-decide/undo sheet
+        #expect(sut.matchInfo(for: realSlot) == nil)
+        #expect(sut.matchInfo(for: byeSlot) == nil)
+        #expect(sut.layout.rounds[1][0].competitor?.name == realSlot.competitor?.name)
+    }
+
     @Test func undoResultClearsTheResultAndItsScore() {
         // Given
         let sut = BracketDrawViewModel(competitorCount: 4)

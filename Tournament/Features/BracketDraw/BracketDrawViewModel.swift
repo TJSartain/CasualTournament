@@ -126,11 +126,16 @@ final class BracketDrawViewModel: BracketInteracting {
         rebuildBrackets()
     }
 
-    /// Records `winner` as the winner of `matchID` with the given score, overwriting
-    /// any existing decision for that match (including one that favored the opponent).
-    func recordWin(matchID: BracketMatchID, winner: BracketCompetitor, winnerScore: Int, loserScore: Int) {
+    /// Records `winner` as the winner of `matchID`, overwriting any existing decision
+    /// for that match (including one that favored the opponent). The score is optional;
+    /// omitting it just leaves the match undecided-by-score while still recording a winner.
+    func recordWin(matchID: BracketMatchID, winner: BracketCompetitor, winnerScore: Int?, loserScore: Int?) {
         results[matchID] = winner.id
-        scores[matchID] = BracketMatchScore(winnerScore: winnerScore, loserScore: loserScore)
+        if let winnerScore, let loserScore {
+            scores[matchID] = BracketMatchScore(winnerScore: winnerScore, loserScore: loserScore)
+        } else {
+            scores.removeValue(forKey: matchID)
+        }
         rebuildBrackets()
     }
 

@@ -50,7 +50,8 @@ final class Game {
     /// Creates a persisted decided-result record for `matchID` — the shape the new,
     /// Bracket-Draw-backed tournament flow uses (see `TournamentService`). `number` is
     /// just a stable per-tournament insertion id here, not consulted for any wiring.
-    init(number: Int, matchID: BracketMatchID, winnerCompetitorID: UUID, winnerScore: Int, loserScore: Int) {
+    /// The score is optional — scoring itself is optional for this flow.
+    init(number: Int, matchID: BracketMatchID, winnerCompetitorID: UUID, winnerScore: Int?, loserScore: Int?) {
         self.number = number
         self.section = matchID.section
         self.column = matchID.column

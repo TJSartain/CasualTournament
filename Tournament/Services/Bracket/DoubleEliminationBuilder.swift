@@ -247,7 +247,11 @@ enum DoubleEliminationBuilder {
             if isLastColumn {
                 champion = destinations.first?.competitor
                 let frame = destinations.first?.frame ?? .zero
-                columns.append([BracketSlotNode(id: UUID(), round: column + 1, indexInRound: 0, competitor: champion, frame: frame)])
+                let feederMatchID = BracketMatchID(section: .losers, column: column, index: 0)
+                columns.append([BracketSlotNode(
+                    id: UUID(), round: column + 1, indexInRound: 0, competitor: champion, frame: frame,
+                    placeholder: champion == nil ? "Winner of Game \(label(for: feederMatchID))" : nil
+                )])
                 break
             }
 
@@ -265,6 +269,7 @@ enum DoubleEliminationBuilder {
                 let crossSeed = wbColumn == 1
                 for (g, destination) in destinations.enumerated() {
                     let matchID = BracketMatchID(section: .losers, column: column + 1, index: g)
+                    let feederMatchID = BracketMatchID(section: .losers, column: column, index: g)
                     let wbIndex = crossSeed ? (g + destinations.count / 2) % destinations.count : g
                     let wbMatchID = BracketMatchID(section: .winners, column: wbColumn, index: wbIndex)
                     let dropIn = winnersLosers[wbMatchID] ?? nil
@@ -279,15 +284,18 @@ enum DoubleEliminationBuilder {
                     ))
                     next.append(BracketSlotNode(
                         id: UUID(), round: column + 1, indexInRound: g * 2 + 1, competitor: destination.competitor, frame: bottomFrame,
-                        matchID: matchID, matchLabel: gameLabel
+                        matchID: matchID, matchLabel: gameLabel,
+                        placeholder: destination.competitor == nil ? "Winner of Game \(label(for: feederMatchID))" : nil
                     ))
                 }
             } else {
                 for (g, destination) in destinations.enumerated() {
                     let matchID = BracketMatchID(section: .losers, column: column + 1, index: g / 2)
+                    let feederMatchID = BracketMatchID(section: .losers, column: column, index: g)
                     next.append(BracketSlotNode(
                         id: UUID(), round: column + 1, indexInRound: g, competitor: destination.competitor, frame: destination.frame,
-                        matchID: matchID, matchLabel: label(for: matchID)
+                        matchID: matchID, matchLabel: label(for: matchID),
+                        placeholder: destination.competitor == nil ? "Winner of Game \(label(for: feederMatchID))" : nil
                     ))
                 }
             }
@@ -416,7 +424,10 @@ enum DoubleEliminationBuilder {
             let championFrame = CGRect(
                 x: columnX(nextColumn), y: gfDestinationY - style.slotHeight, width: style.slotWidth, height: style.slotHeight
             )
-            let championNode = BracketSlotNode(id: UUID(), round: 2, indexInRound: 0, competitor: grandFinal.winner, frame: championFrame)
+            let championNode = BracketSlotNode(
+                id: UUID(), round: 2, indexInRound: 0, competitor: grandFinal.winner, frame: championFrame,
+                placeholder: grandFinal.winner == nil ? "Winner of Game \(grandFinalNumber)" : nil
+            )
             rounds.append([championNode])
             return (rounds, connectors, appliedResults, appliedScores, grandFinal, nil, gfBottomFrame.maxY, nextColumn)
         }
@@ -456,7 +467,10 @@ enum DoubleEliminationBuilder {
         let championFrame = CGRect(
             x: columnX(championColumn), y: resetDestinationY - style.slotHeight, width: style.slotWidth, height: style.slotHeight
         )
-        let championNode = BracketSlotNode(id: UUID(), round: 3, indexInRound: 0, competitor: reset.winner, frame: championFrame)
+        let championNode = BracketSlotNode(
+            id: UUID(), round: 3, indexInRound: 0, competitor: reset.winner, frame: championFrame,
+            placeholder: reset.winner == nil ? "Winner of Game \(resetNumber)" : nil
+        )
         rounds.append([championNode])
 
         connectors.append(BracketConnector(
@@ -672,7 +686,10 @@ enum DoubleEliminationBuilder {
         )
         let winner = finalTop.outcome == .won ? finalTop.competitor : (finalBottom.outcome == .won ? finalBottom.competitor : nil)
         let loser = finalTop.outcome == .lost ? finalTop.competitor : (finalBottom.outcome == .lost ? finalBottom.competitor : nil)
-        let championNode = BracketSlotNode(id: UUID(), round: 20, indexInRound: 0, competitor: winner, frame: championFrame)
+        let championNode = BracketSlotNode(
+            id: UUID(), round: 20, indexInRound: 0, competitor: winner, frame: championFrame,
+            placeholder: winner == nil ? "Winner of Game \(finalTop.matchLabel ?? "")" : nil
+        )
         rounds.append([championNode])
 
         connectors.append(BracketConnector(

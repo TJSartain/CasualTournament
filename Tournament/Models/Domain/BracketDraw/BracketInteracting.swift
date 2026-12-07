@@ -18,6 +18,7 @@ protocol BracketInteracting: AnyObject {
     func matchInfo(for node: BracketSlotNode) -> BracketSlotMatchInfo?
     /// Clears a match's result and score; everything downstream reverts along with it.
     func undoResult(_ matchID: BracketMatchID)
-    /// Records `winner` as the winner of `matchID` with the given score.
-    func recordWin(matchID: BracketMatchID, winner: BracketCompetitor, winnerScore: Int, loserScore: Int)
+    /// Records `winner` as the winner of `matchID` with the given score, if any —
+    /// scoring is optional, since whoever this call names as `winner` is final either way.
+    func recordWin(matchID: BracketMatchID, winner: BracketCompetitor, winnerScore: Int?, loserScore: Int?)
 }
