@@ -13,9 +13,9 @@ final class Game {
     var number: Int
 
     /// Whether this game's winner advances into its destination game's top slot.
-    var winnerToTop: Bool
+    var winnerToTop: Bool = false
     /// Whether this game's loser advances into its destination game's top slot.
-    var loserToTop: Bool
+    var loserToTop: Bool = false
 
     // Inverse of Tournament.games — the only relationship Game participates in. Every
     // team/game cross-reference below is a plain Int resolved through it rather than a
@@ -29,10 +29,42 @@ final class Game {
     var winnerGameNumber: Int?
     var loserGameNumber: Int?
 
+    /// Which match this persists a decided result for — see `BracketMatchID`. One
+    /// `Game` row exists per decided match; undoing a result deletes the row rather
+    /// than clearing these fields. `nil` for a game created by the legacy flow, which
+    /// instead wires games together via `winnerGameNumber`/`loserGameNumber`.
+    var section: BracketSection?
+    var column: Int?
+    var index: Int?
+    /// `Team.competitorID` of this match's winner.
+    var winnerCompetitorID: UUID?
+    var winnerScore: Int?
+    var loserScore: Int?
+
     init(number: Int, winnerToTop: Bool, loserToTop: Bool) {
         self.number = number
         self.winnerToTop = winnerToTop
         self.loserToTop = loserToTop
+    }
+
+    /// Creates a persisted decided-result record for `matchID` — the shape the new,
+    /// Bracket-Draw-backed tournament flow uses (see `TournamentService`). `number` is
+    /// just a stable per-tournament insertion id here, not consulted for any wiring.
+    init(number: Int, matchID: BracketMatchID, winnerCompetitorID: UUID, winnerScore: Int, loserScore: Int) {
+        self.number = number
+        self.section = matchID.section
+        self.column = matchID.column
+        self.index = matchID.index
+        self.winnerCompetitorID = winnerCompetitorID
+        self.winnerScore = winnerScore
+        self.loserScore = loserScore
+    }
+
+    /// Reconstructs the `BracketMatchID` this game persists a result for — see the
+    /// matching initializer above. `nil` for a legacy game.
+    var matchID: BracketMatchID? {
+        guard let section, let column, let index else { return nil }
+        return BracketMatchID(section: section, column: column, index: index)
     }
 
     var topTeam: Team? { tournament?.team(atOrderIndex: topTeamOrderIndex) }

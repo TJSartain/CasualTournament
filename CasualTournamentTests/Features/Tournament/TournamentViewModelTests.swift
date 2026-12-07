@@ -13,7 +13,10 @@ struct TournamentViewModelTests {
 
     private func makeTournament(teamNames: [String] = ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8"]) -> Tournament {
         let inputs = teamNames.map { TeamInput(name: $0, topColorHex: "000000", bottomColorHex: "FFFFFF") }
-        return LiveTournamentService().createTournament(name: "Cup", location: "Gym", date: .now, teams: inputs)
+        return LiveTournamentService().createTournament(
+            name: "Cup", location: "Gym", date: .now, teams: inputs,
+            isDoubleElimination: true, thirdPlaceRanking: .thirdAndFourth
+        )
     }
 
     private func makePersistenceService() -> PersistenceService {
@@ -24,60 +27,76 @@ struct TournamentViewModelTests {
         return PersistenceService(modelContainer: container)
     }
 
-    @Test func teamTappedRecordsAResultThroughTheService() {
-        // Given
-        let tournament = makeTournament()
-        let sut = TournamentViewModel(
-            tournament: tournament, tournamentService: LiveTournamentService(), persistenceService: makePersistenceService()
-        )
-        let game1 = sut.game(number: 1)!
-        let winner = game1.topTeam!
-
-        // When
-        sut.teamTapped(winner, in: game1)
-
-        // Then
-        #expect(game1.winner == winner)
+    private func makeViewModel(_ tournament: Tournament) -> TournamentViewModel {
+        TournamentViewModel(tournament: tournament, tournamentService: LiveTournamentService(), persistenceService: makePersistenceService())
     }
 
-    @Test func teamTappedAfterTheTournamentEndedShowsAnAlertAndDoesNothing() {
+    @Test func recordingAWinUpdatesTheLayoutWithItsScore() {
         // Given
         let tournament = makeTournament()
-        let sut = TournamentViewModel(
-            tournament: tournament, tournamentService: LiveTournamentService(), persistenceService: makePersistenceService()
-        )
-        tournament.winner = sut.game(number: 1)!.topTeam
+        let sut = makeViewModel(tournament)
+        let node = sut.layout.rounds[0][0]
+        let info = sut.matchInfo(for: node)!
 
         // When
-        let game2 = sut.game(number: 2)!
-        let team = game2.topTeam!
-        sut.teamTapped(team, in: game2)
+        sut.recordWin(matchID: info.matchID, winner: info.competitor, winnerScore: 2, loserScore: 1)
 
         // Then
-        #expect(game2.winner == nil)
+        #expect(sut.layout.rounds[0][0].outcome == .won)
+        #expect(sut.layout.rounds[0][0].competitor?.score == 2)
+    }
+
+    @Test func undoResultClearsTheResult() {
+        // Given
+        let tournament = makeTournament()
+        let sut = makeViewModel(tournament)
+        let node = sut.layout.rounds[0][0]
+        let info = sut.matchInfo(for: node)!
+        sut.recordWin(matchID: info.matchID, winner: info.competitor, winnerScore: 2, loserScore: 1)
+        #expect(sut.layout.rounds[0][0].outcome == .won)
+
+        // When
+        sut.undoResult(info.matchID)
+
+        // Then
+        #expect(sut.layout.rounds[0][0].outcome == .undecided)
+    }
+
+    @Test func matchInfoReturnsNilAndShowsAnAlertAfterTheTournamentEnded() {
+        // Given
+        let tournament = makeTournament()
+        let sut = makeViewModel(tournament)
+        tournament.winner = tournament.teams.first
+
+        // When
+        let info = sut.matchInfo(for: sut.layout.rounds[0][0])
+
+        // Then
+        #expect(info == nil)
         #expect(sut.alertMessage == "Cup has already ended.\nNo changes allowed.")
     }
 
-    @Test func placeholderShowsWhichGameFeedsALoserSlot() {
-        // Given — game 1's loser feeds game 9's top slot (hand-traced bracket wiring)
+    @Test func hasEndedReflectsTheTournamentsWinner() {
+        // Given
         let tournament = makeTournament()
-        let sut = TournamentViewModel(
-            tournament: tournament, tournamentService: LiveTournamentService(), persistenceService: makePersistenceService()
-        )
+        let sut = makeViewModel(tournament)
 
-        // When / Then
-        let game9 = sut.game(number: 9)!
-        #expect(sut.placeholder(for: game9, top: true) == "Loser of 1")
+        // Then
+        #expect(sut.hasEnded == false)
+        tournament.winner = tournament.teams.first
+        #expect(sut.hasEnded == true)
     }
 
-    @Test func isByeGameDetectsAPaddedBracket() {
-        // Given — 5 teams padded to 8 with 3 byes
-        let tournament = makeTournament(teamNames: ["T1", "T2", "T3", "T4", "T5"])
-        let sut = TournamentViewModel(
-            tournament: tournament, tournamentService: LiveTournamentService(), persistenceService: makePersistenceService()
-        )
+    @Test func switchingSectionShowsTheEliminationBracketLayout() {
+        // Given — 8 teams: the Championship bracket is rounds [8, 4, 2, 1]
+        let tournament = makeTournament()
+        let sut = makeViewModel(tournament)
+        #expect(sut.layout.rounds.map(\.count) == [8, 4, 2, 1])
 
-        // Then — game 1 pairs T1 against a bye (per the hand-traced 5-team seeding)
-        #expect(sut.isByeGame(number: 1))
+        // When
+        sut.selectedSection = .losers
+
+        // Then — the Elimination bracket has its own, different shape
+        #expect(sut.layout.rounds.map(\.count) == [4, 4, 2, 2, 1])
     }
 }

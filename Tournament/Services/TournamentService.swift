@@ -15,159 +15,125 @@ struct TeamInput: Sendable {
 
 @MainActor
 protocol TournamentServiceProtocol {
-    func createTournament(name: String, location: String, date: Date, teams: [TeamInput]) -> Tournament
-    func recordResult(winner: Team, in game: Game, tournament: Tournament)
+    func createTournament(
+        name: String, location: String, date: Date, teams: [TeamInput],
+        isDoubleElimination: Bool, thirdPlaceRanking: ThirdPlaceRanking
+    ) -> Tournament
+    func brackets(for tournament: Tournament, style: BracketStyle) -> DoubleEliminationBrackets
+    func recordWin(matchID: BracketMatchID, winner: Team, winnerScore: Int, loserScore: Int, in tournament: Tournament)
+    func undoResult(_ matchID: BracketMatchID, in tournament: Tournament)
     func hasEnded(_ tournament: Tournament) -> Bool
 }
 
+/// Persists only the raw inputs `DoubleEliminationBuilder.makeBrackets` already takes
+/// — the seeded field, the format options, and the set of decided matches (winner +
+/// score) — and re-derives the entire visual bracket on every call to `brackets(for:)`
+/// by calling that same pure, already-tested function. There's no precomputed
+/// advancement graph to maintain: undoing a result is just deleting its one `Game`
+/// row and letting the rebuild naturally drop everything downstream that depended on
+/// it, exactly like `BracketDrawViewModel.undoResult` already does for the in-memory
+/// Bracket Draw demo.
 @MainActor
 final class LiveTournamentService: TournamentServiceProtocol {
 
     // MARK: - Tournament creation
 
-    func createTournament(name: String, location: String, date: Date, teams: [TeamInput]) -> Tournament {
+    func createTournament(
+        name: String, location: String, date: Date, teams: [TeamInput],
+        isDoubleElimination: Bool, thirdPlaceRanking: ThirdPlaceRanking
+    ) -> Tournament {
         let tournament = Tournament(name: name, location: location, date: date)
+        tournament.isDoubleElimination = isDoubleElimination
+        tournament.thirdPlaceRanking = thirdPlaceRanking
 
         let bracketSize = BracketConfiguration.bracketSize(forTeamCount: teams.count)
-        let seeds = BracketConfiguration.seeds(forBracketSize: bracketSize)
-        let advancements = BracketConfiguration.advancements[bracketSize]!
 
-        var paddedTeams = teams.enumerated().map { index, input in
+        // `orderIndex` is each team's 0-based seed rank — stable, and independent of
+        // whatever order SwiftData hands the `teams` relationship back in later.
+        var seededTeams = teams.enumerated().map { index, input in
             Team(name: input.name, orderIndex: index, topColorHex: input.topColorHex, bottomColorHex: input.bottomColorHex)
         }
-        while paddedTeams.count < bracketSize {
-            paddedTeams.append(Team(name: "bye", orderIndex: paddedTeams.count))
+        while seededTeams.count < bracketSize {
+            seededTeams.append(Team(name: "bye", orderIndex: seededTeams.count))
         }
-        let seededTeams = seeds.map { paddedTeams[$0 - 1] }
         tournament.teams = seededTeams
-
-        let games = advancements.enumerated().map { index, advancement in
-            Game(
-                number: index + 1,
-                winnerToTop: advancement.winnerDestination?.isTop ?? false,
-                loserToTop: advancement.loserDestination?.isTop ?? false
-            )
-        }
-        for (index, advancement) in advancements.enumerated() {
-            games[index].winnerGameNumber = advancement.winnerDestination?.gameNumber
-            games[index].loserGameNumber = advancement.loserDestination?.gameNumber
-        }
-        tournament.games = games
-        for g in 0..<(bracketSize / 2) {
-            games[g].setTeam(seededTeams[2 * g], top: true)
-            games[g].setTeam(seededTeams[2 * g + 1], top: false)
-        }
-
-        // Byes play themselves out immediately, which can cascade into further byes.
-        for g in 0..<(bracketSize / 2) {
-            autoAdvanceIfBye(games[g])
-        }
 
         return tournament
     }
 
-    // MARK: - Recording results
+    // MARK: - Reading the bracket
 
-    func recordResult(winner: Team, in game: Game, tournament: Tournament) {
-        let bracketSize = tournament.bracketSize
-        if game.number == bracketSize {
-            recordGrandFinalResult(winner: winner, game: game, tournament: tournament)
-        } else if game.number == 2 * bracketSize - 1 {
-            recordBracketResetResult(winner: winner, game: game, tournament: tournament)
-        } else {
-            recordWinner(winner, in: game)
-        }
+    func brackets(for tournament: Tournament, style: BracketStyle) -> DoubleEliminationBrackets {
+        let field = bracketPositionField(for: tournament)
+        let (results, scores) = resultsAndScores(for: tournament)
+        return DoubleEliminationBuilder.makeBrackets(
+            field: field, results: results, scores: scores, style: style,
+            isDoubleElimination: tournament.isDoubleElimination, thirdPlaceRanking: tournament.thirdPlaceRanking
+        )
     }
 
     func hasEnded(_ tournament: Tournament) -> Bool {
         tournament.winner != nil
     }
 
-    // MARK: - Grand final / bracket reset
+    // MARK: - Recording results
 
-    /// Game number == bracketSize: the upper-bracket champion vs. the lower-bracket champion.
-    /// If the upper-bracket champion (top) wins, the tournament is over. If the lower-bracket
-    /// champion (bottom) wins, a bracket-reset decider is forced (handled generically via
-    /// `recordWinner`, which feeds the reset game through the normal winner/loser wiring).
-    private func recordGrandFinalResult(winner: Team, game: Game, tournament: Tournament) {
-        guard let topTeam = game.topTeam, let bottomTeam = game.bottomTeam else { return }
-        if winner == topTeam {
-            game.winner = winner
-            game.winnerGame?.setTeam(winner, top: true)
-            let loserFinal = loserFinalGame(for: tournament)
-            let third = loserFinal.flatMap { $0.topTeam == bottomTeam ? $0.bottomTeam : $0.topTeam }
-            tournament.winner = winner
-            tournament.second = bottomTeam
-            tournament.third = third
-        } else {
-            recordWinner(winner, in: game)
+    func recordWin(matchID: BracketMatchID, winner: Team, winnerScore: Int, loserScore: Int, in tournament: Tournament) {
+        tournament.games.removeAll { $0.matchID == matchID }
+        let number = (tournament.games.map(\.number).max() ?? 0) + 1
+        let game = Game(
+            number: number, matchID: matchID, winnerCompetitorID: winner.competitorID,
+            winnerScore: winnerScore, loserScore: loserScore
+        )
+        tournament.games.append(game)
+        updateFinalPlacements(for: tournament)
+    }
+
+    func undoResult(_ matchID: BracketMatchID, in tournament: Tournament) {
+        tournament.games.removeAll { $0.matchID == matchID }
+        updateFinalPlacements(for: tournament)
+    }
+
+    // MARK: - Private
+
+    /// `tournament.teams` in bracket-position order (field[0] vs field[1], and so
+    /// on) — re-derived from each team's stable `orderIndex` (its seed rank) via the
+    /// same seeding table creation used, rather than trusting the relationship
+    /// array's own order, which SwiftData doesn't guarantee stays stable across fetches.
+    private func bracketPositionField(for tournament: Tournament) -> [BracketCompetitor] {
+        let seedOrder = BracketConfiguration.seeds(forBracketSize: tournament.bracketSize)
+        let bySeedRank = Dictionary(uniqueKeysWithValues: tournament.teams.map { ($0.orderIndex, $0) })
+        return seedOrder.map { seed in
+            let team = bySeedRank[seed - 1]!
+            return BracketCompetitor(
+                id: team.competitorID, name: team.isBye ? "Bye" : team.name, seed: seed, isBye: team.isBye
+            )
         }
     }
 
-    /// Game number == 2 * bracketSize - 1: the "if necessary" decider, only reached when the
-    /// lower-bracket champion won the grand final once already. Whoever wins here wins it all.
-    private func recordBracketResetResult(winner: Team, game: Game, tournament: Tournament) {
-        guard let topTeam = game.topTeam, let bottomTeam = game.bottomTeam else { return }
-        game.winner = winner
-        let runnerUp = winner == topTeam ? bottomTeam : topTeam
-        let loserFinal = loserFinalGame(for: tournament)
-        let third = loserFinal.flatMap { $0.bottomTeam == bottomTeam ? $0.topTeam : $0.bottomTeam }
-        tournament.winner = winner
-        tournament.second = runnerUp
-        tournament.third = third
+    private func resultsAndScores(
+        for tournament: Tournament
+    ) -> (results: [BracketMatchID: UUID], scores: [BracketMatchID: BracketMatchScore]) {
+        var results: [BracketMatchID: UUID] = [:]
+        var scores: [BracketMatchID: BracketMatchScore] = [:]
+        for game in tournament.games {
+            guard let matchID = game.matchID, let winnerID = game.winnerCompetitorID,
+                  let winnerScore = game.winnerScore, let loserScore = game.loserScore else { continue }
+            results[matchID] = winnerID
+            scores[matchID] = BracketMatchScore(winnerScore: winnerScore, loserScore: loserScore)
+        }
+        return (results, scores)
     }
 
-    private func loserFinalGame(for tournament: Tournament) -> Game? {
-        let loserFinalNumber = 2 * tournament.bracketSize - 2
-        return tournament.games.first { $0.number == loserFinalNumber }
-    }
-
-    // MARK: - Standard result propagation
-
-    private func recordWinner(_ winner: Team, in game: Game) {
-        guard let topTeam = game.topTeam, let bottomTeam = game.bottomTeam else { return }
-        let loser = winner == topTeam ? bottomTeam : topTeam
-        if game.winner != nil {
-            clearForward(from: game)
+    private func updateFinalPlacements(for tournament: Tournament) {
+        let placements = brackets(for: tournament, style: BracketStyle()).finals.finalResults?.placements ?? []
+        func team(forPlace place: Int) -> Team? {
+            guard let id = placements.first(where: { $0.place == place })?.competitor?.id else { return nil }
+            return tournament.team(withCompetitorID: id)
         }
-        applyResult(winner: winner, loser: loser, game: game)
-    }
-
-    /// Wipes previously-applied downstream results when a game's outcome is changed.
-    private func clearForward(from game: Game) {
-        var queue: [(game: Game, toTop: Bool)] = []
-        if let winnerGame = game.winnerGame { queue.append((winnerGame, game.winnerToTop)) }
-        if let loserGame = game.loserGame { queue.append((loserGame, game.loserToTop)) }
-
-        while !queue.isEmpty {
-            let (target, toTop) = queue.removeFirst()
-            if target.winner != nil {
-                if let winnerGame = target.winnerGame { queue.append((winnerGame, target.winnerToTop)) }
-                if let loserGame = target.loserGame { queue.append((loserGame, target.loserToTop)) }
-            }
-            target.setTeam(nil, top: toTop)
-            target.winner = nil
-        }
-    }
-
-    private func applyResult(winner: Team, loser: Team, game: Game) {
-        game.winner = winner
-        if let winnerGame = game.winnerGame {
-            winnerGame.setTeam(winner, top: game.winnerToTop)
-            autoAdvanceIfBye(winnerGame)
-        }
-        if let loserGame = game.loserGame {
-            loserGame.setTeam(loser, top: game.loserToTop)
-            autoAdvanceIfBye(loserGame)
-        }
-    }
-
-    private func autoAdvanceIfBye(_ game: Game) {
-        guard let top = game.topTeam, let bottom = game.bottomTeam else { return }
-        if top.isBye {
-            applyResult(winner: bottom, loser: top, game: game)
-        } else if bottom.isBye {
-            applyResult(winner: top, loser: bottom, game: game)
-        }
+        tournament.winner = team(forPlace: 1)
+        tournament.second = team(forPlace: 2)
+        tournament.third = team(forPlace: 3)
+        tournament.fourth = team(forPlace: 4)
     }
 }

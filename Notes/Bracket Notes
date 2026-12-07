@@ -1,0 +1,35 @@
+
+Double Elimination:
+
+As matches are decided, the losers should go into a separate bracket.
+
+Add a way to see the losers bracket from the tool overlay of the bracket demo.
+
+This will have the same look and feel and operation as the winners bracket.
+
+The location of where a loser enters the losers bracket may be determined from the LowerBracketLayout and/or the LowerBracketPageView
+
+Check standard double-elimination rules for how the tournament winners are determined and add yet another msall bracket accessible from the toolbar for that.
+
+Make an adjustment to the connector lines for all the bracket drawing so the lines look continuous and not pieced together at the corners.
+
+
+
+
+Finals Screen
+
+Add option to the bracket demo screens overlay to specify whether the tournament is double-elimination or not.
+
+If a tournament is not double-elimination, there would be no Losers Bracket.
+
+Add another option to the bracket demo screens overlay to specify whether the tournament will honor 3rd and/or 4th place or not.
+
+When teams drop from the winners' bracket, they must be cross-seeded. If you simply drop a loser straight down on the same side of the bracket, they will immediately rematch the exact same team that just defeated them. Cross-seeding swaps the dropping teams to opposite sides of the losers' bracket, ensuring fresh matchups and a much more exciting tournament experience.
+
+Analyze the T16 image. Notice how the losers are dropped into the lower bracket on opposite sides in an alternating fashion. Losers from the 2nd round in the upper bracket are not simply dropped straight down. Losers from the 3rd round are. Extrapolate that for larger tournaments.
+
+Reconfigure the Finals Bracket to start with the semi-finals of the Losers Bracket with the Winners above and align the Finals for both vertically and connect them into one bracket. The final game of this connected bracket would only have the added game (Game 17 in the T16 image) if the Winners Bracket winner lost game 16. So don't draw it until the winner of game 16 has been set and if there needs to be a game 17.
+
+Name all Winners Bracket games with sequential numbers, Losers Bracket games with sequential letters (double the letters after Z)
+
+Add the Final Results section similar to what's in the T16 image. But we're only concerned with 1st through 4th place.

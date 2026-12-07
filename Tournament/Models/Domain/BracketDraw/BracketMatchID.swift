@@ -5,16 +5,17 @@
 
 import Foundation
 
-/// Which of the three small brackets a drawn match or slot belongs to.
-enum BracketSection: Hashable, CaseIterable, Sendable {
+/// Which of the three small brackets a drawn match or slot belongs to. `Codable` so
+/// `Game.section` can store it directly.
+enum BracketSection: Hashable, CaseIterable, Codable, Sendable {
     case winners
     case losers
     case finals
 
     var title: String {
         switch self {
-        case .winners: "Winners"
-        case .losers: "Losers"
+        case .winners: "Championship"
+        case .losers: "Elimination"
         case .finals: "Finals"
         }
     }

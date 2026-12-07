@@ -83,17 +83,40 @@ enum BracketDrawBuilder {
     /// Also returns every match's loser (including byes, which "lose" as a bye), keyed
     /// by the same `BracketMatchID` the winner slot carries — this is how
     /// `DoubleEliminationBuilder` seeds the losers bracket's drop-in slots.
+    ///
+    /// `startingGameNumber` lets a caller building a full double-elimination draw
+    /// continue one global sequence across all three brackets instead of each
+    /// restarting at 1 — see `gameNumbers`/`nextGameNumber` in the return value.
     static func makeWinnersLayout(
         field: [BracketCompetitor],
         results: [BracketMatchID: UUID] = [:],
+        scores: [BracketMatchID: BracketMatchScore] = [:],
         section: BracketSection = .winners,
+        startingGameNumber: Int = 1,
         style: BracketStyle
-    ) -> (layout: BracketLayout, losers: [BracketMatchID: BracketCompetitor?], appliedResults: [BracketMatchID: UUID]) {
+    ) -> (
+        layout: BracketLayout,
+        losers: [BracketMatchID: BracketCompetitor?],
+        appliedResults: [BracketMatchID: UUID],
+        appliedScores: [BracketMatchID: BracketMatchScore],
+        gameNumbers: [BracketMatchID: Int],
+        nextGameNumber: Int
+    ) {
         guard field.count >= 2, (field.count & (field.count - 1)) == 0 else {
-            return (.empty, [:], [:])
+            return (.empty, [:], [:], [:], [:], startingGameNumber)
         }
 
         let roundCount = field.count.trailingZeroBitCount + 1 // +1 for the champion round
+
+        var gameNumbers: [BracketMatchID: Int] = [:]
+        var nextNumber = startingGameNumber
+        func number(for matchID: BracketMatchID) -> Int {
+            if let existing = gameNumbers[matchID] { return existing }
+            let assigned = nextNumber
+            gameNumbers[matchID] = assigned
+            nextNumber += 1
+            return assigned
+        }
 
         var firstRoundNodes: [BracketSlotNode] = []
         var previousBottoms: [CGFloat] = []
@@ -102,7 +125,8 @@ enum BracketDrawBuilder {
             let frame = CGRect(x: style.canvasMargin, y: top, width: style.slotWidth, height: style.slotHeight)
             let matchID = BracketMatchID(section: section, column: 0, index: index / 2)
             firstRoundNodes.append(BracketSlotNode(
-                id: UUID(), round: 0, indexInRound: index, competitor: competitor, frame: frame, matchID: matchID
+                id: UUID(), round: 0, indexInRound: index, competitor: competitor, frame: frame,
+                matchID: matchID, matchLabel: "\(number(for: matchID))"
             ))
             previousBottoms.append(frame.maxY)
         }
@@ -112,6 +136,7 @@ enum BracketDrawBuilder {
         var previousNodes = firstRoundNodes
         var losers: [BracketMatchID: BracketCompetitor?] = [:]
         var appliedResults: [BracketMatchID: UUID] = [:]
+        var appliedScores: [BracketMatchID: BracketMatchScore] = [:]
 
         for round in 1 ..< roundCount {
             let x = style.canvasMargin + CGFloat(round) * (style.slotWidth + style.horizontalSpacing)
@@ -132,22 +157,31 @@ enum BracketDrawBuilder {
                     appliedResults[feederMatchID] = winnerID
                 }
                 // The feeders already live in `rounds`, appended on a prior iteration (or
-                // as the initial field, for round 1) — update their outcome in place now
-                // that their match is decided.
-                rounds[round - 1][index * 2].outcome = outcome(of: topFeeder.competitor, decision: decision)
-                rounds[round - 1][index * 2 + 1].outcome = outcome(of: bottomFeeder.competitor, decision: decision)
+                // as the initial field, for round 1) — update their outcome (and, if
+                // recorded, their score) in place now that their match is decided.
+                let topOutcome = outcome(of: topFeeder.competitor, decision: decision)
+                let bottomOutcome = outcome(of: bottomFeeder.competitor, decision: decision)
+                rounds[round - 1][index * 2].outcome = topOutcome
+                rounds[round - 1][index * 2 + 1].outcome = bottomOutcome
+                if decision.usedResult, let matchScore = scores[feederMatchID] {
+                    rounds[round - 1][index * 2].competitor?.score = topOutcome == .won ? matchScore.winnerScore : matchScore.loserScore
+                    rounds[round - 1][index * 2 + 1].competitor?.score = bottomOutcome == .won ? matchScore.winnerScore : matchScore.loserScore
+                    appliedScores[feederMatchID] = matchScore
+                }
 
                 let frame = CGRect(x: x, y: destinationBottom - style.slotHeight, width: style.slotWidth, height: style.slotHeight)
                 let destinationMatchID = round < roundCount - 1 ? BracketMatchID(section: section, column: round, index: index / 2) : nil
                 nodes.append(BracketSlotNode(
-                    id: UUID(), round: round, indexInRound: index, competitor: decision.winner, frame: frame, matchID: destinationMatchID
+                    id: UUID(), round: round, indexInRound: index, competitor: decision.winner, frame: frame,
+                    matchID: destinationMatchID, matchLabel: destinationMatchID.map { "\(number(for: $0))" }
                 ))
                 bottoms.append(destinationBottom)
 
                 connectors.append(BracketConnector(
                     topFeederBottom: CGPoint(x: topFeeder.frame.maxX, y: topFeederBottom),
                     bottomFeederBottom: CGPoint(x: bottomFeeder.frame.maxX, y: bottomFeederBottom),
-                    destinationBottom: CGPoint(x: frame.minX, y: destinationBottom)
+                    destinationBottom: CGPoint(x: frame.minX, y: destinationBottom),
+                    matchLabel: "\(number(for: feederMatchID))"
                 ))
             }
 
@@ -160,7 +194,7 @@ enum BracketDrawBuilder {
         let height = style.canvasMargin * 2 + CGFloat(field.count) * style.slotHeight + CGFloat(field.count - 1) * style.verticalSpacing
 
         let layout = BracketLayout(rounds: rounds, connectors: connectors, canvasSize: CGSize(width: width, height: height))
-        return (layout, losers, appliedResults)
+        return (layout, losers, appliedResults, appliedScores, gameNumbers, nextNumber)
     }
 
     /// A bye auto-advances its opponent with no score; two live competitors need a

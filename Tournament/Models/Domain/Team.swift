@@ -15,6 +15,11 @@ final class Team {
     var topColorHex: String?
     var bottomColorHex: String?
 
+    /// Stable identity bridging this persisted team to `BracketCompetitor.id` and to
+    /// the `results`/`scores` dictionary keys `DoubleEliminationBuilder` works with —
+    /// assigned once at creation and never reassigned.
+    var competitorID: UUID = UUID()
+
     // Inverse of Tournament.teams — the only relationship Team participates in.
     var tournament: Tournament?
 

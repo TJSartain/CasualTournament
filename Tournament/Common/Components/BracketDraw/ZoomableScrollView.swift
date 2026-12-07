@@ -18,6 +18,11 @@ import SwiftUI
 /// it has no effect and the child silently falls back to top-leading placement instead.
 /// That mismatch — clamp math assuming centering, rendering using top-leading — is what
 /// caused scrolled-to-the-edge content to stop short of the true edge in the past.
+///
+/// The pan/zoom gestures are attached with `.simultaneousGesture`, not `.gesture` — a
+/// plain `.gesture` on this container would recognize exclusively and swallow touches
+/// before they ever reach a `BracketSlotView`'s `onTapGesture` nested inside `content()`,
+/// silently breaking slot taps.
 struct ZoomableScrollView<Content: View>: View {
     /// The content's natural (unscaled) size — required to clamp panning correctly.
     let contentSize: CGSize
@@ -30,6 +35,11 @@ struct ZoomableScrollView<Content: View>: View {
     @State private var steadyStateOffset: CGSize = .zero
     @State private var gestureOffset: CGSize = .zero
     @State private var hasCentered = false
+    /// The content point (in the content's own unscaled coordinate space) sitting under
+    /// the pinch gesture's anchor — captured once when a magnify gesture begins, then
+    /// held fixed for its duration so that point can be re-anchored at every scale.
+    @State private var magnifyAnchor: CGPoint = .zero
+    @State private var isMagnifying = false
 
     init(
         contentSize: CGSize,
@@ -58,8 +68,8 @@ struct ZoomableScrollView<Content: View>: View {
             }
             .frame(width: containerSize.width, height: containerSize.height, alignment: .topLeading)
             .contentShape(Rectangle())
-            .gesture(dragGesture(containerSize: containerSize))
-            .gesture(magnifyGesture(containerSize: containerSize))
+            .simultaneousGesture(dragGesture(containerSize: containerSize))
+            .simultaneousGesture(magnifyGesture(containerSize: containerSize))
             .onAppear {
                 guard hasCentered == false else { return }
                 hasCentered = true
@@ -98,12 +108,36 @@ struct ZoomableScrollView<Content: View>: View {
     private func magnifyGesture(containerSize: CGSize) -> some Gesture {
         MagnifyGesture()
             .onChanged { value in
+                if isMagnifying == false {
+                    isMagnifying = true
+                    // value.startLocation is fixed for the whole gesture — the point,
+                    // in this view's local coordinates, the pinch is centered on.
+                    // Converting it into content space once, up front, is what lets us
+                    // re-derive the offset needed to keep that exact content point under
+                    // the fingers at every subsequent scale.
+                    magnifyAnchor = CGPoint(
+                        x: (value.startLocation.x - steadyStateOffset.width) / scale,
+                        y: (value.startLocation.y - steadyStateOffset.height) / scale
+                    )
+                }
+
                 let delta = value.magnification / previousMagnification
-                scale = min(max(scale * delta, minScale), maxScale)
+                let newScale = min(max(scale * delta, minScale), maxScale)
                 previousMagnification = value.magnification
+
+                // Solving combinedOffset + magnifyAnchor * newScale == value.startLocation
+                // for combinedOffset keeps magnifyAnchor pinned under the gesture.
+                let anchoredOffset = CGSize(
+                    width: value.startLocation.x - magnifyAnchor.x * newScale,
+                    height: value.startLocation.y - magnifyAnchor.y * newScale
+                )
+
+                scale = newScale
+                steadyStateOffset = clamped(anchoredOffset, containerSize: containerSize)
             }
             .onEnded { _ in
                 previousMagnification = 1
+                isMagnifying = false
                 steadyStateOffset = clamped(steadyStateOffset, containerSize: containerSize)
             }
     }

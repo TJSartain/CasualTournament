@@ -15,6 +15,8 @@ final class CreateTournamentViewModel {
     var tournamentName = ""
     var location = ""
     var date = Date.now
+    var isDoubleElimination = true
+    var thirdPlaceRanking: ThirdPlaceRanking = .thirdAndFourth
     private(set) var teams: [TeamDraft] = []
     var errorMessage: String?
 
@@ -74,7 +76,8 @@ final class CreateTournamentViewModel {
 
         let teamInputs = teams.map { TeamInput(name: $0.name, topColorHex: $0.topColorHex, bottomColorHex: $0.bottomColorHex) }
         let tournament = tournamentService.createTournament(
-            name: trimmedName, location: location, date: date, teams: teamInputs
+            name: trimmedName, location: location, date: date, teams: teamInputs,
+            isDoubleElimination: isDoubleElimination, thirdPlaceRanking: thirdPlaceRanking
         )
         persistenceService.insert(tournament)
         persistenceService.save()

@@ -13,23 +13,18 @@ import SwiftUI
 /// two different stroke/fill conventions. Don't reintroduce a per-slot border inside
 /// `BracketSlotView` — add any new border styling here instead.
 ///
-/// `provisional` selects which subset to draw — `false` for the normal solid lines,
-/// `true` for lines belonging to a match that isn't guaranteed to be played (the finals
-/// bracket-reset game), which the caller strokes dashed instead. Draw both: a layout's
-/// lines are never all one or the other.
 struct BracketLinesShape: Shape {
     let layout: BracketLayout
-    var provisional: Bool = false
 
     func path(in rect: CGRect) -> Path {
         var path = Path()
 
-        for node in layout.rounds.flatMap({ $0 }) where node.isProvisional == provisional {
+        for node in layout.rounds.flatMap({ $0 }) {
             path.move(to: CGPoint(x: node.frame.minX, y: node.frame.maxY))
             path.addLine(to: CGPoint(x: node.frame.maxX, y: node.frame.maxY))
         }
 
-        for connector in layout.connectors where connector.isProvisional == provisional {
+        for connector in layout.connectors {
             let midX = (connector.topFeederBottom.x + connector.destinationBottom.x) / 2
 
             // One continuous subpath for the stair-step bar — the stub out of the top

@@ -9,13 +9,23 @@ struct TournamentView: View {
     let viewModel: TournamentViewModel
 
     var body: some View {
-        TabView {
-            UpperBracketPageView(viewModel: viewModel)
-            LowerBracketPageView(viewModel: viewModel)
-            FinalsPageView(viewModel: viewModel)
+        VStack(spacing: 0) {
+            Picker(
+                "Bracket",
+                selection: Binding(get: { viewModel.selectedSection }, set: { viewModel.selectedSection = $0 })
+            ) {
+                ForEach(availableSections, id: \.self) { section in
+                    Text(section.title).tag(section)
+                }
+            }
+            .pickerStyle(.segmented)
+            .padding(.horizontal)
+            .padding(.top, 8)
+            .accessibilityLabel("Bracket section")
+
+            BracketInteractiveCanvasView(viewModel: viewModel)
         }
-        .tabViewStyle(.page)
-        .indexViewStyle(.page(backgroundDisplayMode: .always))
+        .background(AppColors.background)
         .navigationTitle(viewModel.tournament.name)
         .navigationBarTitleDisplayMode(.inline)
         .alert("Oops", isPresented: errorAlertBinding) {
@@ -23,6 +33,12 @@ struct TournamentView: View {
         } message: {
             Text(viewModel.alertMessage ?? "")
         }
+    }
+
+    /// No Elimination bracket exists at all in single elimination, so that segment
+    /// is hidden rather than left to show an empty canvas — see `BracketControlsOverlay`.
+    private var availableSections: [BracketSection] {
+        BracketSection.allCases.filter { viewModel.tournament.isDoubleElimination || $0 != .losers }
     }
 
     private var errorAlertBinding: Binding<Bool> {

@@ -11,13 +11,15 @@ import Foundation
 /// placeholder field for that count — editing the count intentionally discards any named
 /// competitor list the demo was started with, and clears every decided result.
 ///
-/// Builds a full double-elimination draw: tapping a live competitor in `layout` (via
-/// `competitorTapped(_:)`) decides that match, which drops its loser into the losers
-/// bracket and, once both bracket champions are known, feeds the grand final. Which of
-/// the three brackets `layout` shows is controlled by `selectedSection`.
+/// Builds a full double-elimination draw: tapping a live competitor in `layout` asks the
+/// View to confirm whether it's recording a win (with a score) or undoing an existing
+/// one — see `matchInfo(for:)`, `recordWin(matchID:winner:winnerScore:loserScore:)`, and
+/// `undoResult(_:)`. A recorded win drops its loser into the losers bracket and, once
+/// both bracket champions are known, feeds the grand final. Which of the three brackets
+/// `layout` shows is controlled by `selectedSection`.
 @Observable
 @MainActor
-final class BracketDrawViewModel {
+final class BracketDrawViewModel: BracketInteracting {
     var selectedSection: BracketSection = .winners
 
     private(set) var brackets: DoubleEliminationBrackets
@@ -46,8 +48,29 @@ final class BracketDrawViewModel {
         didSet { rebuildBrackets() }
     }
 
+    /// Whether there's an Elimination bracket at all. Turning this off while the
+    /// Elimination section is showing switches back to the Championship bracket,
+    /// since there's nothing left to draw there — see `BracketControlsOverlay`, which
+    /// hides that segment entirely rather than show an empty canvas.
+    var isDoubleElimination = true {
+        didSet {
+            guard isDoubleElimination != oldValue else { return }
+            if isDoubleElimination == false, selectedSection == .losers {
+                selectedSection = .winners
+            }
+            rebuildBrackets()
+        }
+    }
+
+    /// Irrelevant to single elimination, which never has enough games to determine
+    /// 3rd or 4th place at all.
+    var thirdPlaceRanking: ThirdPlaceRanking = .thirdAndFourth {
+        didSet { rebuildBrackets() }
+    }
+
     private var field: [BracketCompetitor]
     private var results: [BracketMatchID: UUID] = [:]
+    private var scores: [BracketMatchID: BracketMatchScore] = [:]
 
     init(competitors: [BracketCompetitor]? = nil, competitorCount: Int? = nil, style: BracketStyle = BracketStyle()) {
         let resolvedField: [BracketCompetitor]
@@ -70,22 +93,44 @@ final class BracketDrawViewModel {
 
     // MARK: - Intent methods
 
-    /// Decides `node`'s match in favor of its competitor — tapping the same winner
-    /// again undoes the result. No-ops for a bye, a not-yet-populated slot, a terminal
-    /// (champion) slot, or a match whose opponent slot isn't yet a live competitor.
-    func competitorTapped(_ node: BracketSlotNode) {
-        guard let matchID = node.matchID, let competitor = node.competitor, competitor.isBye == false else { return }
+    /// Everything the tap-confirmation UI needs about the match a slot belongs to —
+    /// read-only, decides nothing. Returns `nil` for anything not eligible to decide:
+    /// a bye, an empty slot, a terminal (champion) slot, or a match whose opponent
+    /// slot isn't yet a live competitor.
+    ///
+    /// The Finals bracket redraws the Elimination semifinal/final as fresh slot
+    /// instances (same `matchID`, new `id`) so the two brackets read as one connected
+    /// picture — see `DoubleEliminationBuilder.LosersTail`. The opponent lookup below
+    /// matches by competitor id rather than the tapped node's own id so tapping either
+    /// copy of a slot still finds its real opponent instead of (possibly) itself.
+    func matchInfo(for node: BracketSlotNode) -> BracketSlotMatchInfo? {
+        guard let matchID = node.matchID, let competitor = node.competitor, competitor.isBye == false else { return nil }
 
         let matchSlots = layout(for: matchID.section).rounds.flatMap { $0 }.filter { $0.matchID == matchID }
         guard matchSlots.count == 2,
-              let opponent = matchSlots.first(where: { $0.id != node.id })?.competitor,
-              opponent.isBye == false else { return }
+              let opponent = matchSlots.first(where: { $0.competitor?.id != competitor.id })?.competitor,
+              opponent.isBye == false else { return nil }
 
-        if results[matchID] == competitor.id {
-            results.removeValue(forKey: matchID)
-        } else {
-            results[matchID] = competitor.id
-        }
+        return BracketSlotMatchInfo(matchID: matchID, competitor: competitor, opponent: opponent, hasExistingResult: results[matchID] != nil)
+    }
+
+    /// Clears a match's result and score. Every downstream match that depended on this
+    /// one — further Championship rounds, the loser's drop into the Elimination
+    /// bracket, the grand final/reset — is re-derived from scratch on the next
+    /// `rebuildBrackets()` and naturally reverts to undecided, since every builder is
+    /// pure: it only trusts a stored result when both of that match's entrants are
+    /// still concretely known.
+    func undoResult(_ matchID: BracketMatchID) {
+        results.removeValue(forKey: matchID)
+        scores.removeValue(forKey: matchID)
+        rebuildBrackets()
+    }
+
+    /// Records `winner` as the winner of `matchID` with the given score, overwriting
+    /// any existing decision for that match (including one that favored the opponent).
+    func recordWin(matchID: BracketMatchID, winner: BracketCompetitor, winnerScore: Int, loserScore: Int) {
+        results[matchID] = winner.id
+        scores[matchID] = BracketMatchScore(winnerScore: winnerScore, loserScore: loserScore)
         rebuildBrackets()
     }
 
@@ -102,12 +147,17 @@ final class BracketDrawViewModel {
     private func rebuildField() {
         field = BracketDrawBuilder.makeField(count: competitorCount)
         results.removeAll()
+        scores.removeAll()
         rebuildBrackets()
     }
 
     private func rebuildBrackets() {
-        brackets = DoubleEliminationBuilder.makeBrackets(field: field, results: results, style: style)
+        brackets = DoubleEliminationBuilder.makeBrackets(
+            field: field, results: results, scores: scores, style: style,
+            isDoubleElimination: isDoubleElimination, thirdPlaceRanking: thirdPlaceRanking
+        )
         results = brackets.appliedResults // drop any result an upstream change made unreachable
+        scores = brackets.appliedScores // ...and its score with it
     }
 }
 

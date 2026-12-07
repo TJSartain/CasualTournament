@@ -30,6 +30,17 @@ struct CreateTournamentView: View {
                     .accessibilityLabel("Location")
             }
 
+            Section("Format") {
+                Toggle("Double Elimination", isOn: $viewModel.isDoubleElimination)
+                if viewModel.isDoubleElimination {
+                    Picker("Rank 3rd/4th Place", selection: $viewModel.thirdPlaceRanking) {
+                        ForEach(ThirdPlaceRanking.allCases, id: \.self) { ranking in
+                            Text(ranking.title).tag(ranking)
+                        }
+                    }
+                }
+            }
+
             Section("Competitors") {
                 ForEach(viewModel.teams) { team in
                     Text(team.name)
